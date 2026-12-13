@@ -120,6 +120,294 @@
           }
         }
       }
+    },
+    "library.add": {
+      "comment": "VoiceOver label of the + button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة دعاء"
+          }
+        }
+      }
+    },
+    "library.searchPlaceholder": {
+      "comment": "Search field placeholder",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث في أدعيتك"
+          }
+        }
+      }
+    },
+    "library.filter.all": {
+      "comment": "Filter: all duas",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكل"
+          }
+        }
+      }
+    },
+    "library.filter.favorites": {
+      "comment": "Filter: favorite duas only",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المفضلة"
+          }
+        }
+      }
+    },
+    "library.empty.title": {
+      "comment": "Library has no duas yet",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكتبتك فارغة"
+          }
+        }
+      }
+    },
+    "library.empty.message": {
+      "comment": "Empty library hint",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما لامس قلبك، احفظه كي لا يضيع"
+          }
+        }
+      }
+    },
+    "library.noResults": {
+      "comment": "Search or filter found nothing",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد نتائج"
+          }
+        }
+      }
+    },
+    "dua.favoriteBadge": {
+      "comment": "Small label under a favorite dua",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفضلة"
+          }
+        }
+      }
+    },
+    "action.favorite": {
+      "comment": "Mark dua as favorite",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف للمفضلة"
+          }
+        }
+      }
+    },
+    "action.unfavorite": {
+      "comment": "Remove dua from favorites",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أزل من المفضلة"
+          }
+        }
+      }
+    },
+    "action.edit": {
+      "comment": "Edit a dua",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل"
+          }
+        }
+      }
+    },
+    "action.delete": {
+      "comment": "Delete a dua",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
+          }
+        }
+      }
+    },
+    "delete.confirmTitle": {
+      "comment": "Delete confirmation title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذا الدعاء؟"
+          }
+        }
+      }
+    },
+    "delete.confirmMessage": {
+      "comment": "Delete confirmation message",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن التراجع عن الحذف."
+          }
+        }
+      }
+    },
+    "add.title": {
+      "comment": "Add sheet title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف دعاءً"
+          }
+        }
+      }
+    },
+    "add.subtitle": {
+      "comment": "Add sheet subtitle",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما لامس قلبك، احفظه كي لا يضيع"
+          }
+        }
+      }
+    },
+    "add.typed": {
+      "comment": "Add option: type the dua",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتابة بيدي"
+          }
+        }
+      }
+    },
+    "add.pasted": {
+      "comment": "Add option: paste copied text",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لصق نص"
+          }
+        }
+      }
+    },
+    "common.cancel": {
+      "comment": "Cancel button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
+        }
+      }
+    },
+    "common.save": {
+      "comment": "Save button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
+        }
+      }
+    },
+    "editor.newTitle": {
+      "comment": "Editor title when adding",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعاء جديد"
+          }
+        }
+      }
+    },
+    "editor.editTitle": {
+      "comment": "Editor title when editing",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل الدعاء"
+          }
+        }
+      }
+    },
+    "editor.placeholder": {
+      "comment": "Empty editor placeholder",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب الدعاء هنا"
+          }
+        }
+      }
+    },
+    "editor.textLabel": {
+      "comment": "VoiceOver label of the text editor",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص الدعاء"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
