@@ -32,15 +32,26 @@ final class LibraryViewModel {
     /// True when `query` is empty or appears inside `text`.
     ///
     /// The search ignores harakat (tashkeel), so "اللهم" finds "اللَّهُمَّ".
-    /// It also treats أ / إ / آ like ا, because those hamza forms are a
-    /// plain alef plus a mark, and `.diacriticInsensitive` ignores marks.
+    /// It also treats أ / إ / آ like ا, so "اسالك" finds "أسألك".
+    /// The saved dua is never changed: we only compare search copies.
     static func text(_ text: String, matches query: String) -> Bool {
         let trimmedQuery = query.trimmingCharacters(in: .whitespaces)
         if trimmedQuery.isEmpty { return true }
 
-        return text.range(
-            of: trimmedQuery,
+        return plainAlef(text).range(
+            of: plainAlef(trimmedQuery),
             options: [.diacriticInsensitive, .caseInsensitive]
         ) != nil
+    }
+
+    /// Replaces the hamza forms of alef with a plain alef.
+    /// `.diacriticInsensitive` handles harakat, but it does not
+    /// treat these letters as the same, so we do it by hand.
+    private static func plainAlef(_ text: String) -> String {
+        var result = text
+        for hamzaAlef in ["أ", "إ", "آ"] {
+            result = result.replacingOccurrences(of: hamzaAlef, with: "ا")
+        }
+        return result
     }
 }
