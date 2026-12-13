@@ -4,6 +4,8 @@
 //
 
 import SwiftUI
+// Needed for `.modelContainer` in the preview below.
+import SwiftData
 
 /// The home tab. In v0.3 it will show the daily dua; for now the header
 /// with the app name and the "+" button that adds a dua.
