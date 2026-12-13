@@ -1,0 +1,126 @@
+{
+  "sourceLanguage": "ar",
+  "strings": {
+    "tab.today": {
+      "comment": "Tab bar: home screen",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم"
+          }
+        }
+      }
+    },
+    "tab.library": {
+      "comment": "Tab bar: the user's saved duas",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المكتبة"
+          }
+        }
+      }
+    },
+    "tab.sunnahs": {
+      "comment": "Tab bar: forgotten sunnahs",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنن"
+          }
+        }
+      }
+    },
+    "tab.reminders": {
+      "comment": "Tab bar: reminders",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التذكيرات"
+          }
+        }
+      }
+    },
+    "today.appName": {
+      "comment": "App name shown at the top of the Today screen",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فَرْد"
+          }
+        }
+      }
+    },
+    "today.title": {
+      "comment": "Today screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعاء اليوم"
+          }
+        }
+      }
+    },
+    "library.title": {
+      "comment": "Library screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكتبتي"
+          }
+        }
+      }
+    },
+    "sunnahs.title": {
+      "comment": "Sunnahs screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنن المهجورة"
+          }
+        }
+      }
+    },
+    "reminders.title": {
+      "comment": "Reminders screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التذكيرات"
+          }
+        }
+      }
+    },
+    "placeholder.comingSoon": {
+      "comment": "Shown on screens that are not built yet",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قريبًا"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

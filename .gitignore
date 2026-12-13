@@ -1,0 +1,18 @@
+# macOS Finder files
+.DS_Store
+
+# Xcode per-user settings (window layout, personal schemes, breakpoints)
+xcuserdata/
+*.xcuserstate
+
+# Build output
+build/
+DerivedData/
+
+# Swift Package Manager local files
+.swiftpm/
+.build/
+
+# Secrets must never be committed
+*.env
+.env*

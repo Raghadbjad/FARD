@@ -1,0 +1,67 @@
+# FARD (فَرْد)
+
+FARD is a native iOS app: a private space to save the duas you discover during your day and return to them at the times you choose.
+
+It is **not** a public dua library and **not** a traditional adhkar app. All data stays on the device: no accounts, no analytics, no backend.
+
+## Project Status
+
+🚧 **v0.1 Setup**: folders, design tokens, Arabic/RTL, empty tab bar.
+
+## Technology Stack
+
+- **Language:** Swift
+- **UI Framework:** SwiftUI
+- **Local Persistence:** SwiftData
+- **Architecture:** Lightweight MVVM
+- **Minimum Deployment Target:** iOS 17 (iPhone only)
+- **Language of the app:** Arabic, right-to-left
+
+## Folder Structure
+
+```
+FARD/
+  FARDApp.swift      App entry point
+  Models/            SwiftData models (from v0.2)
+  Views/             SwiftUI screens and small reusable components
+  ViewModels/        Screen logic (from v0.2)
+  Services/          Tiny helpers, e.g. NotificationService (from v0.4)
+  Resources/         Colors, fonts, strings, assets
+```
+
+## Design
+
+- Figma (primary): page "Screens" in the FARD Figma file.
+- Claude design canvas: screens that are not in Figma yet.
+- All colors and fonts live in `FARD/Resources/Theme/`, so the look can change in one place.
+- Dua text uses the **Amiri** font (SIL Open Font License, see `FARD/Resources/Fonts/OFL.txt`). The rest of the UI uses the system font.
+
+## Getting Started
+
+1. Clone this repository.
+2. Open `FARD.xcodeproj` in Xcode.
+3. Select an iPhone simulator.
+4. Build and run (⌘R).
+
+## Versions
+
+| Version | Content |
+|---|---|
+| v0.1 | Setup: folders, tokens, RTL, empty tab bar |
+| v0.2 | Dua model, add/edit/delete, library, search, favorites |
+| v0.3 | Read screen + Home (daily dua) |
+| v0.4 | Per-dua reminders + Reminders screen |
+| v0.5 | Sunnah section + daily sunnah reminder |
+| v0.6 | Widget for the daily sunnah |
+| v0.7 | Image to text (PhotosPicker + Vision) + Review screen |
+| v0.8 | Share Extension (text and links) |
+| v0.9 | Last-third-of-the-night reminder |
+| v1.0 | Welcome screen, polish, accessibility, App Store prep |
+
+## Privacy
+
+All data stays on the device. No accounts, no analytics, no backend, no cloud sync.
+
+## License
+
+All rights reserved. The Amiri font is under the SIL Open Font License 1.1.
