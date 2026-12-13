@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct FARDApp: App {
@@ -24,5 +25,8 @@ struct FARDApp: App {
                 // The design is dark only.
                 .preferredColorScheme(.dark)
         }
+        // Creates (or opens) the on-device database for saved duas.
+        // Every view inside the app can now read and save duas.
+        .modelContainer(for: Dua.self)
     }
 }
