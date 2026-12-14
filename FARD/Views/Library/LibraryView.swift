@@ -12,11 +12,14 @@ struct LibraryView: View {
 
     /// All saved duas, newest first. SwiftData keeps this list up to date.
     @Query(sort: \Dua.createdAt, order: .reverse) private var duas: [Dua]
+    @Query(sort: \DuaCollection.createdAt) private var collections: [DuaCollection]
 
     @State private var viewModel = LibraryViewModel()
     @State private var isAddSheetShown = false
     @State private var duaToEdit: Dua?
     @State private var duaToDelete: Dua?
+    @State private var collectionToRename: DuaCollection?
+    @State private var collectionToDelete: DuaCollection?
 
     var body: some View {
         let visibleDuas = viewModel.visibleDuas(from: duas)
@@ -24,7 +27,12 @@ struct LibraryView: View {
         VStack(alignment: .leading, spacing: 16) {
             header
             searchField
-            LibraryFilterBar(selection: $viewModel.filter)
+            LibraryFilterBar(
+                selection: $viewModel.filter,
+                collections: collections,
+                onRename: { collectionToRename = $0 },
+                onDelete: { collectionToDelete = $0 }
+            )
 
             if visibleDuas.isEmpty {
                 EmptyLibraryView(isLibraryEmpty: duas.isEmpty)
@@ -47,6 +55,11 @@ struct LibraryView: View {
                 duaToEdit = nil
             }
         }
+        .modifier(CollectionActions(
+            collectionToRename: $collectionToRename,
+            collectionToDelete: $collectionToDelete,
+            onDeleted: { viewModel.filter = .all }
+        ))
         .confirmationDialog(
             "delete.confirmTitle",
             isPresented: isDeleteDialogShown,

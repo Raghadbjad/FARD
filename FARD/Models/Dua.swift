@@ -25,6 +25,9 @@ final class Dua {
     /// The reminder for this dua, or nil if it never had one.
     var reminder: DuaReminder?
 
+    /// The user's collections this dua belongs to (can be several).
+    var collections: [DuaCollection] = []
+
     /// A stable name for this dua's notifications, so we can find and
     /// cancel them later. Created the first time a reminder is set.
     var reminderKey: UUID?

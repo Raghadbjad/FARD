@@ -2,6 +2,12 @@
 
 All notable changes to FARD, one section per version.
 
+## v0.6 · Collections
+- The user can group duas in collections they name ("duas for my family", "provision"…); one dua can be in several
+- Suggested names create a collection in one tap; "New collection" takes any name
+- Library: filter by collection; long-press a collection to rename or delete it (its duas stay)
+- Times and days now use Arabic-Indic digits (٣:٠٠), as in the design
+
 ## v0.5 · Today and splash
 - After reading text from an image, the review screen's button is now **Continue**: it goes back to the writing screen with the text, so a reminder can be added before saving
 - Today: one of the user's saved duas, picked at random once a day, and the next reminder

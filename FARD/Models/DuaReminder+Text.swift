@@ -10,7 +10,7 @@ extension DuaReminder {
     /// A Gregorian calendar in Arabic, so day and time names come out in Arabic.
     static var arabicCalendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = Locale(identifier: "ar")
+        calendar.locale = AppLocale.arabic
         return calendar
     }
 
@@ -22,7 +22,7 @@ extension DuaReminder {
     /// "١٢:٠٠ م" style text.
     var timeText: String {
         timeAsDate().formatted(
-            Date.FormatStyle(date: .omitted, time: .shortened).locale(Locale(identifier: "ar"))
+            Date.FormatStyle(date: .omitted, time: .shortened).locale(AppLocale.arabic)
         )
     }
 

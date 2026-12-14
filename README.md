@@ -32,7 +32,7 @@ FARD/
 ## Design
 
 - Figma (primary): page "Screens" in the FARD Figma file.
-- Claude design canvas: screens that are not in Figma yet.
+- Design prototype canvas: screens that are not in Figma yet.
 - All colors and fonts live in `FARD/Resources/Theme/`, so the look can change in one place.
 - Dua text uses the **Amiri** font (SIL Open Font License, see `FARD/Resources/Fonts/OFL.txt`). The rest of the UI uses the system font.
 
