@@ -4,27 +4,50 @@
 //
 
 import SwiftUI
+import SwiftData
 
-/// The "All / Favorites" pill buttons under the search field.
+/// The pills under the search field: All, Favorites, then each collection.
+/// Long-press a collection to rename or delete it.
 struct LibraryFilterBar: View {
     @Binding var selection: LibraryFilter
+    let collections: [DuaCollection]
+    let onRename: (DuaCollection) -> Void
+    let onDelete: (DuaCollection) -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
-            ForEach(LibraryFilter.allCases) { filter in
-                pill(for: filter)
+        // Scrolls sideways when there are more collections than fit.
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                FilterPill(title: Text("library.filter.all"), isSelected: selection == .all) {
+                    selection = .all
+                }
+                FilterPill(title: Text("library.filter.favorites"), isSelected: selection == .favorites) {
+                    selection = .favorites
+                }
+                ForEach(collections) { collection in
+                    let filter = LibraryFilter.collection(collection.persistentModelID)
+                    FilterPill(title: Text(collection.name), isSelected: selection == filter) {
+                        selection = filter
+                    }
+                    .contextMenu {
+                        Button("collections.rename") { onRename(collection) }
+                        Button("collections.delete", role: .destructive) { onDelete(collection) }
+                    }
+                }
             }
-            Spacer()
         }
     }
+}
 
-    private func pill(for filter: LibraryFilter) -> some View {
-        let isSelected = filter == selection
+/// One rounded filter button. Filled when selected.
+struct FilterPill: View {
+    let title: Text
+    let isSelected: Bool
+    let action: () -> Void
 
-        return Button {
-            selection = filter
-        } label: {
-            Text(title(for: filter))
+    var body: some View {
+        Button(action: action) {
+            title
                 .font(.subheadline.weight(isSelected ? .semibold : .regular))
                 .foregroundStyle(isSelected ? AppColors.background : AppColors.mutedText)
                 .padding(.horizontal, 16)
@@ -34,12 +57,5 @@ struct LibraryFilterBar: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    private func title(for filter: LibraryFilter) -> LocalizedStringKey {
-        switch filter {
-        case .all: "library.filter.all"
-        case .favorites: "library.filter.favorites"
-        }
     }
 }

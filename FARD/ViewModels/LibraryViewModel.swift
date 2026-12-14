@@ -4,14 +4,16 @@
 //
 
 import Foundation
+import SwiftData
 import Observation
 
-/// The two filter buttons at the top of the library.
-enum LibraryFilter: CaseIterable, Identifiable {
+/// The filter pills at the top of the library: all, favorites,
+/// or one of the user's collections.
+enum LibraryFilter: Hashable {
     case all
     case favorites
-
-    var id: Self { self }
+    /// A collection, remembered by its database id.
+    case collection(PersistentIdentifier)
 }
 
 /// The logic behind the library screen: search text and filter.
@@ -24,8 +26,18 @@ final class LibraryViewModel {
     /// Returns only the duas that match the current filter and search text.
     func visibleDuas(from duas: [Dua]) -> [Dua] {
         duas.filter { dua in
-            let passesFilter = filter == .all || dua.isFavorite
-            return passesFilter && Self.text(dua.text, matches: searchText)
+            passesFilter(dua) && Self.text(dua.text, matches: searchText)
+        }
+    }
+
+    private func passesFilter(_ dua: Dua) -> Bool {
+        switch filter {
+        case .all:
+            return true
+        case .favorites:
+            return dua.isFavorite
+        case .collection(let id):
+            return dua.collections.contains { $0.persistentModelID == id }
         }
     }
 

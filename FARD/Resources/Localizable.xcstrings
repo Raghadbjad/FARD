@@ -648,6 +648,162 @@
           }
         }
       }
+    },
+    "collections.title": {
+      "comment": "Section title in the writing screen",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعات"
+          }
+        }
+      }
+    },
+    "collections.new": {
+      "comment": "Create a new collection",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعة جديدة"
+          }
+        }
+      }
+    },
+    "collections.namePlaceholder": {
+      "comment": "Text field placeholder",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم المجموعة"
+          }
+        }
+      }
+    },
+    "collections.rename": {
+      "comment": "Rename a collection",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير الاسم"
+          }
+        }
+      }
+    },
+    "collections.delete": {
+      "comment": "Delete a collection",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف المجموعة"
+          }
+        }
+      }
+    },
+    "collections.deleteTitle": {
+      "comment": "Delete collection confirmation title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذه المجموعة؟"
+          }
+        }
+      }
+    },
+    "collections.deleteMessage": {
+      "comment": "The duas are not deleted",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأدعية نفسها تبقى في مكتبتك."
+          }
+        }
+      }
+    },
+    "collections.suggestionHint": {
+      "comment": "VoiceOver hint for a suggested name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينشئ المجموعة ويضيف الدعاء إليها"
+          }
+        }
+      }
+    },
+    "collections.suggestion.family": {
+      "comment": "Suggested collection name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدعية لأهلي"
+          }
+        }
+      }
+    },
+    "collections.suggestion.provision": {
+      "comment": "Suggested collection name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرزق"
+          }
+        }
+      }
+    },
+    "collections.suggestion.healing": {
+      "comment": "Suggested collection name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشفاء"
+          }
+        }
+      }
+    },
+    "collections.suggestion.children": {
+      "comment": "Suggested collection name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذرية"
+          }
+        }
+      }
+    },
+    "collections.suggestion.guidance": {
+      "comment": "Suggested collection name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهداية"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

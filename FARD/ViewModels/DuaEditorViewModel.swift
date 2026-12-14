@@ -20,22 +20,26 @@ final class DuaEditorViewModel {
     var reminderTime: Date
     var reminderWeekdays: Set<Int>
 
+    /// The collections this dua will be saved in.
+    private(set) var selectedCollections: [DuaCollection]
+
     /// The dua being edited, or nil when adding a new one.
     private let existingDua: Dua?
 
     /// Start the editor for a brand new dua (reminder off until the user turns it on).
     convenience init() {
-        self.init(text: "", reminder: nil, existingDua: nil)
+        self.init(text: "", reminder: nil, collections: [], existingDua: nil)
     }
 
     /// Start the editor for a dua that is already saved.
     convenience init(editing dua: Dua) {
-        self.init(text: dua.text, reminder: dua.reminder, existingDua: dua)
+        self.init(text: dua.text, reminder: dua.reminder, collections: dua.collections, existingDua: dua)
     }
 
-    private init(text: String, reminder: DuaReminder?, existingDua: Dua?) {
+    private init(text: String, reminder: DuaReminder?, collections: [DuaCollection], existingDua: Dua?) {
         let startingReminder = reminder ?? .standard
         self.text = text
+        self.selectedCollections = collections
         self.existingDua = existingDua
         self.isReminderOn = reminder?.isOn ?? false
         self.reminderTime = startingReminder.timeAsDate()
@@ -43,6 +47,19 @@ final class DuaEditorViewModel {
     }
 
     var isEditing: Bool { existingDua != nil }
+
+    func isSelected(_ collection: DuaCollection) -> Bool {
+        selectedCollections.contains { $0.persistentModelID == collection.persistentModelID }
+    }
+
+    /// Adds the dua to a collection, or takes it out if it is already in.
+    func toggle(_ collection: DuaCollection) {
+        if isSelected(collection) {
+            selectedCollections.removeAll { $0.persistentModelID == collection.persistentModelID }
+        } else {
+            selectedCollections.append(collection)
+        }
+    }
 
     /// The text we will save: only the empty space at the very start and end
     /// is removed. Nothing inside the dua is touched.
@@ -75,6 +92,7 @@ final class DuaEditorViewModel {
         let dua = existingDua ?? Dua(text: textToSave)
         dua.text = textToSave
         if existingDua == nil { context.insert(dua) }
+        dua.collections = selectedCollections
 
         // Keep a turned-off reminder's settings; skip it if it never existed.
         if isReminderOn || dua.reminder != nil {

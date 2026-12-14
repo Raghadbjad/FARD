@@ -25,12 +25,12 @@ struct FARDApp: App {
                 // The app is Arabic only, so it is always right-to-left,
                 // even when the phone itself is set to English.
                 .environment(\.layoutDirection, .rightToLeft)
-                .environment(\.locale, Locale(identifier: "ar"))
+                .environment(\.locale, AppLocale.arabic)
                 // The design is dark only.
                 .preferredColorScheme(.dark)
         }
         // Creates (or opens) the on-device database for saved duas.
         // Every view inside the app can now read and save duas.
-        .modelContainer(for: Dua.self)
+        .modelContainer(for: [Dua.self, DuaCollection.self])
     }
 }

@@ -35,6 +35,7 @@ struct DuaEditorView: View {
             ScrollView {
                 VStack(spacing: 14) {
                     DuaTextBox(text: $viewModel.text, isFocused: $isTextFocused)
+                    CollectionPicker(viewModel: viewModel)
                     ReminderSection(viewModel: viewModel)
                 }
                 .padding(.horizontal, 24)
