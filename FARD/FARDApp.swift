@@ -10,6 +10,10 @@ import SwiftData
 
 @main
 struct FARDApp: App {
+    /// Connects the notification delegate, so reminders also show
+    /// while the app is open.
+    @UIApplicationDelegateAdaptor(NotificationDelegate.self) private var notificationDelegate
+
     init() {
         // Fonts must be registered before any screen tries to use Amiri.
         AppFonts.registerBundledFonts()

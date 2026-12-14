@@ -22,6 +22,13 @@ final class Dua {
     /// Whether the user marked it as a favorite.
     var isFavorite: Bool
 
+    /// The reminder for this dua, or nil if it never had one.
+    var reminder: DuaReminder?
+
+    /// A stable name for this dua's notifications, so we can find and
+    /// cancel them later. Created the first time a reminder is set.
+    var reminderKey: UUID?
+
     init(text: String, createdAt: Date = .now, isFavorite: Bool = false) {
         self.text = text
         self.createdAt = createdAt
