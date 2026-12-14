@@ -29,8 +29,8 @@ struct LibrarySearchTests {
     }
 
     @Test func favoritesFilterShowsOnlyFavorites() {
-        let favorite = Dua(text: "first", source: .typed, isFavorite: true)
-        let normal = Dua(text: "second", source: .typed)
+        let favorite = Dua(text: "first", isFavorite: true)
+        let normal = Dua(text: "second")
         let viewModel = LibraryViewModel()
 
         viewModel.filter = .favorites

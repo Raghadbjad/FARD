@@ -19,14 +19,14 @@ struct DuaEditorViewModelTests {
     }
 
     @Test func emptyTextCannotBeSaved() {
-        let viewModel = DuaEditorViewModel(source: .typed)
+        let viewModel = DuaEditorViewModel()
         viewModel.text = "  \n  "
         #expect(!viewModel.canSave)
     }
 
     @Test func saveTrimsOnlyTheEnds() throws {
         let context = try makeContext()
-        let viewModel = DuaEditorViewModel(source: .pasted)
+        let viewModel = DuaEditorViewModel()
         viewModel.text = "\n  رَبِّ اشْرَحْ لِي   صَدْرِي  \n"
 
         viewModel.save(in: context)
@@ -35,12 +35,11 @@ struct DuaEditorViewModelTests {
         #expect(saved.count == 1)
         // The double space inside the dua is kept exactly as typed.
         #expect(saved.first?.text == "رَبِّ اشْرَحْ لِي   صَدْرِي")
-        #expect(saved.first?.source == .pasted)
     }
 
     @Test func editingUpdatesTheSameDua() throws {
         let context = try makeContext()
-        let dua = Dua(text: "old", source: .typed)
+        let dua = Dua(text: "old")
         context.insert(dua)
 
         let viewModel = DuaEditorViewModel(editing: dua)

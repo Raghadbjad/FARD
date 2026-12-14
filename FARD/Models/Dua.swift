@@ -22,20 +22,9 @@ final class Dua {
     /// Whether the user marked it as a favorite.
     var isFavorite: Bool
 
-    /// How the dua was added (typed or pasted). Later: screenshot and link.
-    var source: DuaSource
-
-    init(text: String, source: DuaSource, createdAt: Date = .now, isFavorite: Bool = false) {
+    init(text: String, createdAt: Date = .now, isFavorite: Bool = false) {
         self.text = text
-        self.source = source
         self.createdAt = createdAt
         self.isFavorite = isFavorite
     }
-}
-
-/// Where a dua came from. Stored as text in the database (the raw value),
-/// so do not rename the cases after the app is released.
-enum DuaSource: String, Codable {
-    case typed
-    case pasted
 }
