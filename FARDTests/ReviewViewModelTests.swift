@@ -32,17 +32,17 @@ struct ReviewViewModelTests {
         #expect(viewModel.hasUncertainLines)
     }
 
-    @Test func cannotSaveBeforeTextIsReady() {
+    @Test func cannotContinueBeforeTextIsReady() {
         let viewModel = ReviewViewModel(image: UIImage())
         viewModel.text = "some text"
-        // Still reading: saving must wait for the user to review.
-        #expect(!viewModel.canSave)
+        // Still reading: the user must wait for the text first.
+        #expect(!viewModel.canContinue)
 
         viewModel.phase = .ready
-        #expect(viewModel.canSave)
+        #expect(viewModel.canContinue)
 
         viewModel.text = "   "
-        #expect(!viewModel.canSave)
+        #expect(!viewModel.canContinue)
     }
 }
 

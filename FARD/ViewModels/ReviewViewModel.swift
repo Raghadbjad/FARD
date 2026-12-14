@@ -4,11 +4,10 @@
 //
 
 import UIKit
-import SwiftData
 import Observation
 
-/// The logic behind the review screen: read the text from the image,
-/// let the user fix it, then save it to the library.
+/// The logic behind the review screen: read the text from the image
+/// and let the user fix it before using it in the writing screen.
 @Observable
 final class ReviewViewModel {
     /// What the screen is showing right now.
@@ -71,15 +70,11 @@ final class ReviewViewModel {
         return result
     }
 
-    var textToSave: String {
+    /// The text passed back to the writing screen (ends trimmed only).
+    var textToUse: String {
         text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    var canSave: Bool { phase == .ready && !textToSave.isEmpty }
-
-    func save(in context: ModelContext) {
-        guard canSave else { return }
-        context.insert(Dua(text: textToSave))
-        try? context.save()
-    }
+    /// The user can continue once reading is done and there is some text.
+    var canContinue: Bool { phase == .ready && !textToUse.isEmpty }
 }

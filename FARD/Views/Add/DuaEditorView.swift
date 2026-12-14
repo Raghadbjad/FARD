@@ -54,7 +54,12 @@ struct DuaEditorView: View {
             .onChange(of: pickedPhoto) { loadPickedPhoto() }
             // Opens the review screen once the picked image is loaded.
             .navigationDestination(item: $imageToReview) { image in
-                ImageReviewView(image: image, onSaved: onClose)
+                ImageReviewView(image: image) { reviewedText in
+                    // Back to the writing screen, with the text filled in,
+                    // so the user can still add a reminder before saving.
+                    viewModel.text = reviewedText
+                    imageToReview = nil
+                }
             }
         }
     }

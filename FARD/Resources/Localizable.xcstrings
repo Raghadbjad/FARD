@@ -61,18 +61,6 @@
         }
       }
     },
-    "today.title": {
-      "comment": "Today screen title",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دعاء اليوم"
-          }
-        }
-      }
-    },
     "library.title": {
       "comment": "Library screen title",
       "extractionState": "manual",
@@ -457,18 +445,6 @@
         }
       }
     },
-    "review.save": {
-      "comment": "Save the reviewed dua",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حفظ في مكتبتي"
-          }
-        }
-      }
-    },
     "review.retry": {
       "comment": "Read the text from the image again",
       "extractionState": "manual",
@@ -597,6 +573,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "فتح الإعدادات"
+          }
+        }
+      }
+    },
+    "review.continue": {
+      "comment": "Go back to the writing screen with the reviewed text",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة"
           }
         }
       }
