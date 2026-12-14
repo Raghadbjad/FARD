@@ -21,7 +21,7 @@ struct FARDApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            RootView()
                 // The app is Arabic only, so it is always right-to-left,
                 // even when the phone itself is set to English.
                 .environment(\.layoutDirection, .rightToLeft)

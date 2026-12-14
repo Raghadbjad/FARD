@@ -612,6 +612,42 @@
           }
         }
       }
+    },
+    "splash.latinName": {
+      "comment": "Latin app name under the Arabic name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FARD"
+          }
+        }
+      }
+    },
+    "splash.verse": {
+      "comment": "Quran, Maryam 95. Text provided by the owner; do not change.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«وَكُلُّهُمْ آتِيهِ يَوْمَ الْقِيَامَةِ فَرْدًا»"
+          }
+        }
+      }
+    },
+    "splash.verseReference": {
+      "comment": "Verse reference",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سورة مريم • آية ٩٥"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
