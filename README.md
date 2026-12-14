@@ -47,15 +47,15 @@ FARD/
 
 | Version | Content |
 |---|---|
-| v0.1 | Setup: folders, tokens, RTL, empty tab bar |
-| v0.2 | Dua model, add/edit/delete, library, search, favorites |
-| v0.3 | Read screen + Home (daily dua) |
+| v0.1 ✅ | Setup: folders, tokens, RTL, empty tab bar |
+| v0.2 ✅ | Dua model, add/edit/delete, library, search, favorites |
+| v0.3 ✅ | Image to text (PhotosPicker + Vision) + Review screen |
 | v0.4 | Per-dua reminders + Reminders screen |
-| v0.5 | Sunnah section + daily sunnah reminder |
-| v0.6 | Widget for the daily sunnah |
-| v0.7 | Image to text (PhotosPicker + Vision) + Review screen |
-| v0.8 | Share Extension (text and links) |
-| v0.9 | Last-third-of-the-night reminder |
+| Next | Read screen + Home (daily dua) |
+| Next | Sunnah section + daily sunnah reminder |
+| Next | Widget for the daily sunnah |
+| Next | Share Extension (text and links) |
+| Next | Last-third-of-the-night reminder |
 | v1.0 | Welcome screen, polish, accessibility, App Store prep |
 
 ## Privacy
