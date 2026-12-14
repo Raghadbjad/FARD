@@ -7,27 +7,39 @@ import Foundation
 import SwiftData
 import Observation
 
-/// The logic behind the writing screen (new dua or edit).
+/// The logic behind the writing screen (new dua or edit), including its reminder.
 ///
-/// `@Observable` lets SwiftUI redraw the screen whenever `text` changes.
+/// `@Observable` lets SwiftUI redraw the screen whenever a value changes.
 @Observable
 final class DuaEditorViewModel {
     /// What the user is typing or pasting. The text editor is bound to this.
     var text: String
 
+    // The reminder controls on the screen.
+    var isReminderOn: Bool
+    var reminderTime: Date
+    var reminderWeekdays: Set<Int>
+
     /// The dua being edited, or nil when adding a new one.
     private let existingDua: Dua?
 
-    /// Start the editor for a brand new dua.
-    init() {
-        self.text = ""
-        self.existingDua = nil
+    /// Start the editor for a brand new dua (reminder off until the user turns it on).
+    convenience init() {
+        self.init(text: "", reminder: nil, existingDua: nil)
     }
 
     /// Start the editor for a dua that is already saved.
-    init(editing dua: Dua) {
-        self.text = dua.text
-        self.existingDua = dua
+    convenience init(editing dua: Dua) {
+        self.init(text: dua.text, reminder: dua.reminder, existingDua: dua)
+    }
+
+    private init(text: String, reminder: DuaReminder?, existingDua: Dua?) {
+        let startingReminder = reminder ?? .standard
+        self.text = text
+        self.existingDua = existingDua
+        self.isReminderOn = reminder?.isOn ?? false
+        self.reminderTime = startingReminder.timeAsDate()
+        self.reminderWeekdays = startingReminder.weekdays
     }
 
     var isEditing: Bool { existingDua != nil }
@@ -38,20 +50,41 @@ final class DuaEditorViewModel {
         text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// The save button is disabled while the text is empty.
-    var canSave: Bool { !textToSave.isEmpty }
+    /// Save needs some text, and at least one day if the reminder is on.
+    var canSave: Bool {
+        !textToSave.isEmpty && (!isReminderOn || !reminderWeekdays.isEmpty)
+    }
 
-    /// Saves a new dua, or updates the text of the one being edited.
-    func save(in context: ModelContext) {
-        guard canSave else { return }
+    /// The reminder built from the screen controls.
+    func reminderFromControls(calendar: Calendar = .current) -> DuaReminder {
+        let time = calendar.dateComponents([.hour, .minute], from: reminderTime)
+        return DuaReminder(
+            hour: time.hour ?? 12,
+            minute: time.minute ?? 0,
+            weekdays: reminderWeekdays,
+            isOn: isReminderOn
+        )
+    }
 
-        if let existingDua {
-            existingDua.text = textToSave
-        } else {
-            context.insert(Dua(text: textToSave))
+    /// Saves a new dua, or updates the one being edited.
+    /// Returns the saved dua so the screen can schedule its notifications.
+    @discardableResult
+    func save(in context: ModelContext) -> Dua? {
+        guard canSave else { return nil }
+
+        let dua = existingDua ?? Dua(text: textToSave)
+        dua.text = textToSave
+        if existingDua == nil { context.insert(dua) }
+
+        // Keep a turned-off reminder's settings; skip it if it never existed.
+        if isReminderOn || dua.reminder != nil {
+            dua.reminder = reminderFromControls()
+            if dua.reminderKey == nil { dua.reminderKey = UUID() }
         }
+
         // SwiftData also saves on its own, but saving now means the dua
         // is safe even if the app is closed right away.
         try? context.save()
+        return dua
     }
 }
