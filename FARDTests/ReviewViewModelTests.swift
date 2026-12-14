@@ -45,3 +45,18 @@ struct ReviewViewModelTests {
         #expect(!viewModel.canSave)
     }
 }
+
+/// Checks which recognized lines are kept.
+struct ArabicLineFilterTests {
+
+    @Test func keepsArabicLines() {
+        #expect(TextRecognitionService.containsArabicLetter("رَبِّ اشْرَحْ لِي صَدْرِي"))
+        #expect(TextRecognitionService.containsArabicLetter("9:41 اللهم"))
+    }
+
+    @Test func dropsNoiseWithoutArabic() {
+        #expect(!TextRecognitionService.containsArabicLetter("O W/I"))
+        #expect(!TextRecognitionService.containsArabicLetter("9:41"))
+        #expect(!TextRecognitionService.containsArabicLetter(""))
+    }
+}

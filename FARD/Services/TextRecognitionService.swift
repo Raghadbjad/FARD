@@ -48,7 +48,25 @@ enum TextRecognitionService {
 
         return topToBottom.compactMap { observation in
             guard let best = observation.topCandidates(1).first else { return nil }
+            // Skip lines with no Arabic letter: in screenshots these are
+            // usually the clock, app names, or noise from dense harakat.
+            guard containsArabicLetter(best.string) else { return nil }
             return RecognizedLine(text: best.string, isUncertain: best.confidence < uncertainBelow)
+        }
+    }
+
+    /// true when the text has at least one letter from the Arabic script.
+    nonisolated static func containsArabicLetter(_ text: String) -> Bool {
+        text.unicodeScalars.contains { scalar in
+            switch scalar.value {
+            case 0x0621...0x064A,  // Arabic letters
+                 0x0671...0x06D3,  // extra Arabic letters (e.g. alef wasla)
+                 0xFB50...0xFDFF,  // Arabic presentation forms A
+                 0xFE70...0xFEFC:  // Arabic presentation forms B
+                return true
+            default:
+                return false
+            }
         }
     }
 }
