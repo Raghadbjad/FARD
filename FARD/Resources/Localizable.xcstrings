@@ -289,54 +289,6 @@
         }
       }
     },
-    "add.title": {
-      "comment": "Add sheet title",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف دعاءً"
-          }
-        }
-      }
-    },
-    "add.subtitle": {
-      "comment": "Add sheet subtitle",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما لامس قلبك، احفظه كي لا يضيع"
-          }
-        }
-      }
-    },
-    "add.typed": {
-      "comment": "Add option: type the dua",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كتابة بيدي"
-          }
-        }
-      }
-    },
-    "add.pasted": {
-      "comment": "Add option: paste copied text",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لصق نص"
-          }
-        }
-      }
-    },
     "common.cancel": {
       "comment": "Cancel button",
       "extractionState": "manual",
@@ -405,6 +357,138 @@
           "stringUnit": {
             "state": "translated",
             "value": "نص الدعاء"
+          }
+        }
+      }
+    },
+    "editor.imageButton": {
+      "comment": "VoiceOver label of the photo button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخرج النص من صورة"
+          }
+        }
+      }
+    },
+    "review.title": {
+      "comment": "Review screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعة النص"
+          }
+        }
+      }
+    },
+    "review.originalImage": {
+      "comment": "VoiceOver label of the picked image",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصورة الأصلية"
+          }
+        }
+      }
+    },
+    "review.extractedLabel": {
+      "comment": "Label above the recognized text",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النص المستخرج · عدّل ما يلزم"
+          }
+        }
+      }
+    },
+    "review.reading": {
+      "comment": "Shown while reading text from the image",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ استخراج النص…"
+          }
+        }
+      }
+    },
+    "review.noText": {
+      "comment": "No text found in the image",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم نجد نصًا في هذه الصورة"
+          }
+        }
+      }
+    },
+    "review.failed": {
+      "comment": "Text recognition failed",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر استخراج النص، حاول مرة أخرى"
+          }
+        }
+      }
+    },
+    "review.uncertainHint": {
+      "comment": "Hint under text with uncertain parts",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأجزاء المسطّرة غير مؤكدة، اضغط على النص لتصحيحها"
+          }
+        }
+      }
+    },
+    "review.editHint": {
+      "comment": "VoiceOver hint: tap to edit",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط لتعديل النص"
+          }
+        }
+      }
+    },
+    "review.save": {
+      "comment": "Save the reviewed dua",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ في مكتبتي"
+          }
+        }
+      }
+    },
+    "review.retry": {
+      "comment": "Read the text from the image again",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة الاستخراج"
           }
         }
       }

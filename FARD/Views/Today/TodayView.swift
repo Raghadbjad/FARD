@@ -24,7 +24,9 @@ struct TodayView: View {
 
             PlaceholderScreen(title: "today.title")
         }
-        .sheet(isPresented: $isAddSheetShown) { AddDuaSheet() }
+        .sheet(isPresented: $isAddSheetShown) {
+            DuaEditorView(viewModel: DuaEditorViewModel()) { isAddSheetShown = false }
+        }
     }
 
     /// The app name in Amiri, with a small accent dot after it, like the Figma design.

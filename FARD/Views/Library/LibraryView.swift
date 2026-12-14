@@ -39,7 +39,9 @@ struct LibraryView: View {
         }
         .padding(.horizontal, 24)
         .padding(.top, 24)
-        .sheet(isPresented: $isAddSheetShown) { AddDuaSheet() }
+        .sheet(isPresented: $isAddSheetShown) {
+            DuaEditorView(viewModel: DuaEditorViewModel()) { isAddSheetShown = false }
+        }
         .sheet(item: $duaToEdit) { dua in
             DuaEditorView(viewModel: DuaEditorViewModel(editing: dua)) {
                 duaToEdit = nil
