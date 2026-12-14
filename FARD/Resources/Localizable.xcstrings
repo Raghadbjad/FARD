@@ -61,18 +61,6 @@
         }
       }
     },
-    "today.title": {
-      "comment": "Today screen title",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دعاء اليوم"
-          }
-        }
-      }
-    },
     "library.title": {
       "comment": "Library screen title",
       "extractionState": "manual",
@@ -93,18 +81,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "السنن المهجورة"
-          }
-        }
-      }
-    },
-    "reminders.title": {
-      "comment": "Reminders screen title",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التذكيرات"
           }
         }
       }
@@ -469,18 +445,6 @@
         }
       }
     },
-    "review.save": {
-      "comment": "Save the reviewed dua",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حفظ في مكتبتي"
-          }
-        }
-      }
-    },
     "review.retry": {
       "comment": "Read the text from the image again",
       "extractionState": "manual",
@@ -489,6 +453,198 @@
           "stringUnit": {
             "state": "translated",
             "value": "إعادة الاستخراج"
+          }
+        }
+      }
+    },
+    "reminders.title": {
+      "comment": "Reminders screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التذكيرات"
+          }
+        }
+      }
+    },
+    "reminders.subtitle": {
+      "comment": "Reminders screen subtitle",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يصلك الدعاء إشعارًا في وقته، كالمنبّه"
+          }
+        }
+      }
+    },
+    "reminders.empty.title": {
+      "comment": "No reminders yet",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد تذكيرات بعد"
+          }
+        }
+      }
+    },
+    "reminders.empty.message": {
+      "comment": "How to add a reminder",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح أي دعاء وفعّل «ذكّرني بهذا الدعاء»"
+          }
+        }
+      }
+    },
+    "reminders.toggleLabel": {
+      "comment": "VoiceOver label of a reminder switch",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفعيل التذكير"
+          }
+        }
+      }
+    },
+    "reminder.toggle": {
+      "comment": "Reminder switch in the writing screen",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني بهذا الدعاء"
+          }
+        }
+      }
+    },
+    "reminder.time": {
+      "comment": "Time picker label (VoiceOver)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت التذكير"
+          }
+        }
+      }
+    },
+    "reminder.everyDay": {
+      "comment": "Reminder repeats every day",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل يوم"
+          }
+        }
+      }
+    },
+    "reminder.permissionDenied": {
+      "comment": "Notifications are off",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإشعارات متوقفة لتطبيق فرد، فعّلها من الإعدادات لتصلك التذكيرات."
+          }
+        }
+      }
+    },
+    "reminder.openSettings": {
+      "comment": "Opens the iPhone Settings app",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الإعدادات"
+          }
+        }
+      }
+    },
+    "review.continue": {
+      "comment": "Go back to the writing screen with the reviewed text",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة"
+          }
+        }
+      }
+    },
+    "today.empty": {
+      "comment": "Today screen before any dua is saved",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ أول دعاء بالضغط على +، وسيظهر لك هنا كل يوم دعاء من أدعيتك."
+          }
+        }
+      }
+    },
+    "today.nextReminder": {
+      "comment": "Card title: the next reminder",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكيرك القادم"
+          }
+        }
+      }
+    },
+    "splash.latinName": {
+      "comment": "Latin app name under the Arabic name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FARD"
+          }
+        }
+      }
+    },
+    "splash.verse": {
+      "comment": "Quran, Maryam 95. Text provided by the owner; do not change.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«وَكُلُّهُمْ آتِيهِ يَوْمَ الْقِيَامَةِ فَرْدًا»"
+          }
+        }
+      }
+    },
+    "splash.verseReference": {
+      "comment": "Verse reference",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سورة مريم • آية ٩٥"
           }
         }
       }

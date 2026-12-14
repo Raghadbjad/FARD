@@ -90,6 +90,10 @@ struct LibraryView: View {
     }
 
     private func delete(_ dua: Dua) {
+        // Stop its reminder first, or the notification would keep coming.
+        if let key = dua.reminderKey {
+            NotificationService.cancelReminder(key: key)
+        }
         modelContext.delete(dua)
         try? modelContext.save()
         duaToDelete = nil

@@ -32,24 +32,35 @@ struct DuaEditorView: View {
 
     var body: some View {
         NavigationStack {
-            DuaTextBox(text: $viewModel.text, isFocused: $isTextFocused)
+            ScrollView {
+                VStack(spacing: 14) {
+                    DuaTextBox(text: $viewModel.text, isFocused: $isTextFocused)
+                    ReminderSection(viewModel: viewModel)
+                }
                 .padding(.horizontal, 24)
                 .padding(.top, 12)
-                .frame(maxHeight: .infinity, alignment: .top)
-                .background(AppColors.background.ignoresSafeArea())
-                .safeAreaInset(edge: .bottom) {
-                    if !viewModel.isEditing { photoButtonBar }
+            }
+            // Dragging the list down hides the keyboard, to reach the reminder.
+            .scrollDismissesKeyboard(.interactively)
+            .background(AppColors.background.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom) {
+                if !viewModel.isEditing { photoButtonBar }
+            }
+            .navigationTitle(viewModel.isEditing ? "editor.editTitle" : "editor.newTitle")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(AppColors.background, for: .navigationBar)
+            .toolbar { toolbarButtons }
+            .onAppear { isTextFocused = true }
+            .onChange(of: pickedPhoto) { loadPickedPhoto() }
+            // Opens the review screen once the picked image is loaded.
+            .navigationDestination(item: $imageToReview) { image in
+                ImageReviewView(image: image) { reviewedText in
+                    // Back to the writing screen, with the text filled in,
+                    // so the user can still add a reminder before saving.
+                    viewModel.text = reviewedText
+                    imageToReview = nil
                 }
-                .navigationTitle(viewModel.isEditing ? "editor.editTitle" : "editor.newTitle")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbarBackground(AppColors.background, for: .navigationBar)
-                .toolbar { toolbarButtons }
-                .onAppear { isTextFocused = true }
-                .onChange(of: pickedPhoto) { loadPickedPhoto() }
-                // Opens the review screen once the picked image is loaded.
-                .navigationDestination(item: $imageToReview) { image in
-                    ImageReviewView(image: image, onSaved: onClose)
-                }
+            }
         }
     }
 
@@ -61,7 +72,10 @@ struct DuaEditorView: View {
         }
         ToolbarItem(placement: .confirmationAction) {
             Button("common.save") {
-                viewModel.save(in: modelContext)
+                if let dua = viewModel.save(in: modelContext) {
+                    // Schedule (or update) the dua's notifications in the background.
+                    Task { await NotificationService.updateReminder(for: dua) }
+                }
                 onClose()
             }
             .fontWeight(.semibold)
