@@ -8,7 +8,6 @@
     "development": "ar",
     "supported": [
       "Base",
-      "ar",
     ],
   },
   "files": [

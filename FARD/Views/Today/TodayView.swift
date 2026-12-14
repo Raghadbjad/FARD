@@ -4,17 +4,27 @@
 //
 
 import SwiftUI
+// Needed for `.modelContainer` in the preview below.
+import SwiftData
 
-/// The home tab. In v0.3 it will show the daily dua; for now only the header.
+/// The home tab. In v0.3 it will show the daily dua; for now the header
+/// with the app name and the "+" button that adds a dua.
 struct TodayView: View {
+    @State private var isAddSheetShown = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            appName
-                .padding(.horizontal, 24)
-                .padding(.top, 16)
+            HStack {
+                appName
+                Spacer()
+                AddDuaButton { isAddSheetShown = true }
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 16)
 
             PlaceholderScreen(title: "today.title")
         }
+        .sheet(isPresented: $isAddSheetShown) { AddDuaSheet() }
     }
 
     /// The app name in Amiri, with a small accent dot after it, like the Figma design.
@@ -35,6 +45,7 @@ struct TodayView: View {
 
 #Preview {
     TodayView()
+        .modelContainer(for: Dua.self, inMemory: true)
         .background(AppColors.background)
         .environment(\.layoutDirection, .rightToLeft)
 }
