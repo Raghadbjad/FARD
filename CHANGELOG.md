@@ -2,6 +2,11 @@
 
 All notable changes to FARD, one section per version.
 
+## v0.5 · Today and splash
+- After reading text from an image, the review screen's button is now **Continue**: it goes back to the writing screen with the text, so a reminder can be added before saving
+- Today: one of the user's saved duas, picked at random once a day, and the next reminder
+- Splash screen with the verse the app name comes from (Maryam 95), with a gentle fade (off when Reduce Motion is on)
+
 ## v0.4 · Reminders
 - A reminder for each dua, like an alarm: time, repeat days (or every day), on/off switch
 - The notification shows the dua text exactly as saved
