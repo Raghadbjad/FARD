@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to FARD, one section per version.
+
+## v0.4 · Reminders
+- A reminder for each dua, like an alarm: time, repeat days (or every day), on/off switch
+- The notification shows the dua text exactly as saved
+- Notification permission is asked only when the first reminder is turned on
+- Reminders screen: every reminder with its time, dua and days
+- Deleting a dua also cancels its reminder
+- Unit tests for triggers, days text and saving
+
+## v0.3 · Image to text
+- One writing screen: tap + and type or paste, like composing a post
+- Photo button: pick an image, the Arabic text is read on the device with Apple Vision (no internet, no packages, no photo-library permission)
+- Review screen: the original image, the recognized text with uncertain lines underlined, fix before saving
+- Lines without Arabic letters (clock, noise) are skipped
+
+## v0.2 · Dua library
+- `Dua` SwiftData model, stored only on the device
+- Add, edit and delete duas (delete asks first)
+- Library: search that ignores harakat and hamza forms, All / Favorites filter
+- Swipe actions, long-press menu, VoiceOver actions
+- Unit tests: the app never changes a saved dua's text
+
+## v0.1 · Setup
+- Folders: Models, Views, ViewModels, Services, Resources
+- Design tokens in one place (`AppColors`, `AppFonts`), bundled Amiri font
+- Arabic only, right-to-left, String Catalog for every UI string
+- Custom tab bar from the Figma design: Today, Library, Sunnahs, Reminders
+- iOS 17+, iPhone only, `.gitignore` and README

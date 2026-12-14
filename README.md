@@ -6,7 +6,7 @@ It is **not** a public dua library and **not** a traditional adhkar app. All dat
 
 ## Project Status
 
-🚧 **v0.1 Setup**: folders, design tokens, Arabic/RTL, empty tab bar.
+🚧 In development. See [CHANGELOG.md](CHANGELOG.md) for what each version added.
 
 ## Technology Stack
 
