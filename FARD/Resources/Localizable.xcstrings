@@ -588,6 +588,30 @@
           }
         }
       }
+    },
+    "today.empty": {
+      "comment": "Today screen before any dua is saved",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ أول دعاء بالضغط على +، وسيظهر لك هنا كل يوم دعاء من أدعيتك."
+          }
+        }
+      }
+    },
+    "today.nextReminder": {
+      "comment": "Card title: the next reminder",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكيرك القادم"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

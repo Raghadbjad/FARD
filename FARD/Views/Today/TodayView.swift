@@ -4,29 +4,52 @@
 //
 
 import SwiftUI
-// Needed for `.modelContainer` in the preview below.
 import SwiftData
 
-/// The home tab. In v0.3 it will show the daily dua; for now the header
-/// with the app name and the "+" button that adds a dua.
+/// The home tab: one of the user's own duas, picked at random once a day,
+/// and the next reminder.
 struct TodayView: View {
+    @Query private var duas: [Dua]
+
     @State private var isAddSheetShown = false
+    @State private var duaToEdit: Dua?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                appName
-                Spacer()
-                AddDuaButton { isAddSheetShown = true }
+        // Read "now" once per redraw; the pick only changes when the day does.
+        let now = Date.now
+
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                header
+
+                if let dua = TodayViewModel.dailyDua(from: duas, on: now) {
+                    DailyDuaCard(dua: dua) { duaToEdit = dua }
+                } else {
+                    emptyCard
+                }
+
+                if let next = TodayViewModel.nextReminder(from: duas, after: now) {
+                    NextReminderCard(dua: next.dua, date: next.date)
+                }
             }
             .padding(.horizontal, 24)
             .padding(.top, 16)
-
-            PlaceholderScreen(title: "today.title")
         }
         .sheet(isPresented: $isAddSheetShown) {
             DuaEditorView(viewModel: DuaEditorViewModel()) { isAddSheetShown = false }
         }
+        .sheet(item: $duaToEdit) { dua in
+            DuaEditorView(viewModel: DuaEditorViewModel(editing: dua)) { duaToEdit = nil }
+        }
+    }
+
+    private var header: some View {
+        HStack {
+            appName
+            Spacer()
+            AddDuaButton { isAddSheetShown = true }
+        }
+        .padding(.bottom, 8)
     }
 
     /// The app name in Amiri, with a small accent dot after it, like the Figma design.
@@ -43,6 +66,17 @@ struct TodayView: View {
                 .accessibilityHidden(true)
         }
     }
+
+    /// Shown before the first dua is saved.
+    private var emptyCard: some View {
+        Text("today.empty")
+            .font(.body)
+            .foregroundStyle(AppColors.mutedText)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(24)
+            .background(AppColors.card, in: RoundedRectangle(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).stroke(AppColors.border))
+    }
 }
 
 #Preview {
@@ -50,4 +84,5 @@ struct TodayView: View {
         .modelContainer(for: Dua.self, inMemory: true)
         .background(AppColors.background)
         .environment(\.layoutDirection, .rightToLeft)
+        .preferredColorScheme(.dark)
 }
