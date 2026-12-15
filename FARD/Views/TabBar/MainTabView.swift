@@ -38,8 +38,7 @@ struct MainTabView: View {
         // Prayer times change daily, so the answering-time reminders are
         // scheduled a few days ahead and topped up each time the app opens.
         .task {
-            let duaTexts = entries.filter { $0.kind == .dua }.map(\.text)
-            await AnsweringTimesViewModel.refresh(duaTexts: duaTexts)
+            await AnsweringTimesViewModel.refresh(duas: entries)
         }
     }
 

@@ -20,6 +20,9 @@ final class DuaEditorViewModel {
     var reminderTime: Date
     var reminderWeekdays: Set<Int>
 
+    /// The answering times picked for this dua (last third of the night...).
+    var answeringTimes: Set<AnsweringTime>
+
     /// The collections this dua will be saved in.
     private(set) var selectedCollections: [DuaCollection]
 
@@ -32,22 +35,23 @@ final class DuaEditorViewModel {
     /// Start the editor for a brand new dua or sunnah
     /// (reminder off until the user turns it on).
     convenience init(kind: EntryKind = .dua) {
-        self.init(text: "", kind: kind, reminder: nil, collections: [], existingDua: nil)
+        self.init(text: "", kind: kind, reminder: nil, collections: [], answeringTimes: [], existingDua: nil)
     }
 
     /// Start the editor for a dua or sunnah that is already saved.
     convenience init(editing dua: Dua) {
         self.init(
             text: dua.text, kind: dua.kind, reminder: dua.reminder,
-            collections: dua.collections, existingDua: dua
+            collections: dua.collections, answeringTimes: dua.answeringTimes, existingDua: dua
         )
     }
 
     private init(text: String, kind: EntryKind, reminder: DuaReminder?,
-                 collections: [DuaCollection], existingDua: Dua?) {
+                 collections: [DuaCollection], answeringTimes: Set<AnsweringTime>, existingDua: Dua?) {
         let startingReminder = reminder ?? .standard
         self.text = text
         self.kind = kind
+        self.answeringTimes = answeringTimes
         self.selectedCollections = collections
         self.existingDua = existingDua
         self.isReminderOn = reminder?.isOn ?? false
@@ -102,6 +106,7 @@ final class DuaEditorViewModel {
         dua.text = textToSave
         if existingDua == nil { context.insert(dua) }
         dua.collections = selectedCollections
+        dua.answeringTimes = answeringTimes
 
         // Keep a turned-off reminder's settings; skip it if it never existed.
         if isReminderOn || dua.reminder != nil {

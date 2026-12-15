@@ -15,6 +15,8 @@ enum AnsweringTimeScheduler {
     /// How many days ahead we schedule. Kept small because iOS allows
     /// only 64 waiting notifications per app (dua reminders count too).
     static let daysAhead = 4
+    /// Our share of the 64: the rest is left for the daily dua reminders.
+    static let maxNotifications = 40
     private static let idPrefix = "answering-"
 
     /// Every reminder moment for the chosen times, after `now`, in order.
@@ -48,34 +50,62 @@ enum AnsweringTimeScheduler {
         return result.filter { $0.date > now }.sorted { $0.date < $1.date }
     }
 
-    /// Replaces all answering-time notifications using the saved settings.
-    /// Each notification shows one of the user's own duas, picked at random.
-    static func reschedule(duaTexts: [String], now: Date = .now) async {
+    /// Replaces all answering-time notifications.
+    /// At each moment, every dua the user picked for that time gets its own
+    /// notification with its text, exactly as saved. Nothing is random.
+    static func reschedule(duas: [Dua], now: Date = .now) async {
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests()
         let oldIDs = pending.map(\.identifier).filter { $0.hasPrefix(idPrefix) }
         center.removePendingNotificationRequests(withIdentifiers: oldIDs)
 
-        guard let location = AnsweringSettings.location else { return }
+        let textsByTime = duaTextsByTime(duas)
+        guard let location = AnsweringSettings.location, !textsByTime.isEmpty else { return }
+
         let calendar = Calendar.current
-        let upcoming = alerts(
-            for: AnsweringSettings.activeTimes, from: now, days: daysAhead,
-            latitude: location.latitude, longitude: location.longitude,
-            method: .forRegion(Locale.current.region?.identifier), calendar: calendar
-        )
-
-        for (index, alert) in upcoming.enumerated() {
-            let content = UNMutableNotificationContent()
-            content.title = String(localized: alert.time.titleKey)
-            // The user's own dua, exactly as saved; never a text we made up.
-            content.body = duaTexts.randomElement() ?? String(localized: "answering.defaultBody")
-            content.sound = .default
-
-            let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: alert.date)
-            let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
-            try? await center.add(UNNotificationRequest(
-                identifier: "\(idPrefix)\(index)", content: content, trigger: trigger
-            ))
+        func upcoming(days: Int) -> [AnsweringAlert] {
+            alerts(for: Set(textsByTime.keys), from: now, days: days,
+                   latitude: location.latitude, longitude: location.longitude,
+                   method: .forRegion(Locale.current.region?.identifier), calendar: calendar)
         }
+        func count(_ alerts: [AnsweringAlert]) -> Int {
+            alerts.reduce(0) { $0 + (textsByTime[$1.time]?.count ?? 0) }
+        }
+
+        // With many duas, schedule fewer days so we stay under the iOS limit.
+        var days = daysAhead
+        var moments = upcoming(days: days)
+        while days > 1 && count(moments) > maxNotifications {
+            days -= 1
+            moments = upcoming(days: days)
+        }
+
+        var index = 0
+        for moment in moments {
+            for text in textsByTime[moment.time] ?? [] where index < maxNotifications {
+                let content = UNMutableNotificationContent()
+                content.title = String(localized: moment.time.titleKey)
+                content.body = text
+                content.sound = .default
+
+                let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: moment.date)
+                let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+                try? await center.add(UNNotificationRequest(
+                    identifier: "\(idPrefix)\(index)", content: content, trigger: trigger
+                ))
+                index += 1
+            }
+        }
+    }
+
+    /// For each answering time, the texts of the duas the user picked for it.
+    static func duaTextsByTime(_ duas: [Dua]) -> [AnsweringTime: [String]] {
+        var result: [AnsweringTime: [String]] = [:]
+        for dua in duas where dua.kind == .dua {
+            for time in dua.answeringTimes {
+                result[time, default: []].append(dua.text)
+            }
+        }
+        return result
     }
 }

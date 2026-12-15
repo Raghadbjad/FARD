@@ -6,23 +6,17 @@
 import SwiftUI
 import SwiftData
 
-/// The answering-times switches on top, then all the duas and sunnahs
-/// that have a reminder, each like an alarm row.
+/// The answering times on top, then every dua or sunnah that has a
+/// reminder or an answering time, each like an alarm row.
 struct RemindersView: View {
     @Query(sort: \Dua.createdAt, order: .reverse) private var duas: [Dua]
 
-    @State private var answeringTimes = AnsweringTimesViewModel()
     @State private var isAddSheetShown = false
     @State private var duaToEdit: Dua?
 
-    /// The user's duas (not sunnahs), for the answering-time notifications.
-    private var duaTexts: [String] {
-        duas.filter { $0.kind == .dua }.map(\.text)
-    }
-
-    /// Only duas that ever had a reminder (on or off).
+    /// Only entries that ever had a reminder (on or off) or an answering time.
     private var duasWithReminders: [Dua] {
-        duas.filter { $0.reminder != nil }
+        duas.filter { $0.reminder != nil || !$0.answeringTimes.isEmpty }
     }
 
     var body: some View {
@@ -35,7 +29,7 @@ struct RemindersView: View {
 
             ScrollView {
                 LazyVStack(spacing: 12) {
-                    AnsweringTimesSection(viewModel: answeringTimes, duaTexts: duaTexts)
+                    AnsweringTimesSection(duas: duas)
 
                     if duasWithReminders.isEmpty {
                         emptyState

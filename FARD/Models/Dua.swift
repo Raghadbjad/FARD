@@ -35,6 +35,16 @@ final class Dua {
     /// SwiftData give every dua saved before v0.7 the kind "dua".
     var kindValue: String = EntryKind.dua.rawValue
 
+    /// The answering times the user picked for this dua ("lastThird", ...).
+    /// Stored as plain text; empty for duas saved before v0.9.
+    var answeringTimeValues: [String] = []
+
+    /// The picked answering times as enum values.
+    var answeringTimes: Set<AnsweringTime> {
+        get { Set(answeringTimeValues.compactMap(AnsweringTime.init(rawValue:))) }
+        set { answeringTimeValues = AnsweringTime.allCases.filter(newValue.contains).map(\.rawValue) }
+    }
+
     /// The kind as an enum, which is easier to use in code.
     var kind: EntryKind {
         get { EntryKind(rawValue: kindValue) ?? .dua }

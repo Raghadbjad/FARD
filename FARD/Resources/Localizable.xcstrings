@@ -1105,18 +1105,6 @@
         }
       }
     },
-    "answering.subtitle": {
-      "comment": "Line under the answering times title",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يصلك في هذه الأوقات دعاء من أدعيتك"
-          }
-        }
-      }
-    },
     "answering.lastThird": {
       "comment": "Switch and notification title: last third of the night",
       "extractionState": "manual",
@@ -1165,30 +1153,6 @@
         }
       }
     },
-    "answering.next %@": {
-      "comment": "Line under a switch: when it comes next, e.g. 'الثلاثاء ٢:٤٠ ص'",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "القادم: %@"
-          }
-        }
-      }
-    },
-    "answering.defaultBody": {
-      "comment": "Notification text when the user has no duas saved yet",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وقت مبارك للدعاء"
-          }
-        }
-      }
-    },
     "answering.locationDenied": {
       "comment": "Shown when location is off for the app",
       "extractionState": "manual",
@@ -1197,6 +1161,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "نحتاج موقعك لحساب مواقيت الصلاة. فعّل الموقع لتطبيق فرد من الإعدادات."
+          }
+        }
+      }
+    },
+    "answering.pickerTitle": {
+      "comment": "Writing screen: title of the answering-time switches",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني به في أوقات الإجابة"
+          }
+        }
+      }
+    },
+    "answering.hint": {
+      "comment": "Reminders screen when no dua has an answering time",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح أي دعاء واختر له وقتًا من أوقات الإجابة، ليصلك هو بالذات في ذلك الوقت."
           }
         }
       }

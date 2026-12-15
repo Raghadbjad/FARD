@@ -84,4 +84,28 @@ struct PrayerTimeTests {
         #expect(calendar.component(.weekday, from: friday) == 6)
         #expect(calendar.component(.day, from: friday) == 18)
     }
+
+    @Test func answeringTimesAreSavedPerDua() {
+        let dua = Dua(text: "dua")
+        dua.answeringTimes = [.fridayHour, .lastThird]
+        // Saved in a fixed order, whatever order they were picked in.
+        #expect(dua.answeringTimeValues == ["lastThird", "fridayHour"])
+        #expect(dua.answeringTimes == [.lastThird, .fridayHour])
+    }
+
+    @Test func eachTimeGetsOnlyItsOwnDuas() {
+        let night = Dua(text: "night")
+        night.answeringTimes = [.lastThird]
+        let both = Dua(text: "both")
+        both.answeringTimes = [.lastThird, .adhan]
+        let sunnah = Dua(text: "sunnah", kind: .sunnah)
+        sunnah.answeringTimes = [.adhan]
+
+        let byTime = AnsweringTimeScheduler.duaTextsByTime([night, both, sunnah, Dua(text: "none")])
+
+        #expect(byTime[.lastThird] == ["night", "both"])
+        // Sunnahs are not sent at answering times.
+        #expect(byTime[.adhan] == ["both"])
+        #expect(byTime[.fridayHour] == nil)
+    }
 }

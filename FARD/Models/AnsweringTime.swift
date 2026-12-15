@@ -5,8 +5,8 @@
 
 import Foundation
 
-/// The times when a dua is hoped to be answered, which the user can
-/// turn on as reminders. Each one is on or off, saved on the device.
+/// The times when a dua is hoped to be answered. The user picks, for
+/// each dua, which of these times should remind them of it.
 enum AnsweringTime: String, CaseIterable, Identifiable {
     /// The last third of the night (from Maghrib to the next Fajr).
     case lastThird
@@ -17,10 +17,7 @@ enum AnsweringTime: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    /// Where the on/off choice is saved (UserDefaults, on the device).
-    var settingsKey: String { "answeringTime.\(rawValue)" }
-
-    /// The switch title, also used as the notification title.
+    /// The name of the time, also used as the notification title.
     var titleKey: String.LocalizationValue {
         switch self {
         case .lastThird: "answering.lastThird"
@@ -36,23 +33,10 @@ struct AnsweringAlert: Equatable {
     let date: Date
 }
 
-/// The user's choices and last known place, kept in UserDefaults.
-/// Nothing here leaves the phone.
+/// The last known place of the phone, kept in UserDefaults.
+/// It never leaves the phone.
 enum AnsweringSettings {
     private static let defaults = UserDefaults.standard
-
-    static func isOn(_ time: AnsweringTime) -> Bool {
-        defaults.bool(forKey: time.settingsKey)
-    }
-
-    static func set(_ time: AnsweringTime, isOn: Bool) {
-        defaults.set(isOn, forKey: time.settingsKey)
-    }
-
-    /// The times that are switched on.
-    static var activeTimes: Set<AnsweringTime> {
-        Set(AnsweringTime.allCases.filter { isOn($0) })
-    }
 
     /// The last place we got from the phone, or nil if we never asked.
     static var location: (latitude: Double, longitude: Double)? {

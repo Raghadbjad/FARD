@@ -4,53 +4,30 @@
 //
 
 import Foundation
-import Observation
-// Needed for the location's `coordinate`, `latitude` and `longitude`.
+// Needed for `coordinate` (latitude and longitude) of a location.
 import CoreLocation
+import Observation
 
-/// The logic behind the "answering times" switches on the Reminders screen.
+/// Gets the phone's place for the answering times, and tells when each comes next.
 @Observable
 final class AnsweringTimesViewModel {
-    /// Which switches are on. Saved to the device on every change.
-    private(set) var states: [AnsweringTime: Bool] = [:]
-
     /// True after the user refused the location (we can't calculate times).
     var isLocationDenied = false
 
-    init() {
-        for time in AnsweringTime.allCases {
-            states[time] = AnsweringSettings.isOn(time)
+    /// Updates the saved place. Asks for permission the first time.
+    /// Returns false if there is no place at all (so times can't be calculated).
+    func updateLocation() async -> Bool {
+        if let location = await LocationService().currentLocation() {
+            AnsweringSettings.location = (location.coordinate.latitude, location.coordinate.longitude)
+            isLocationDenied = false
+            return true
         }
+        // Keep using the old place if we had one.
+        isLocationDenied = AnsweringSettings.location == nil
+        return !isLocationDenied
     }
 
-    func isOn(_ time: AnsweringTime) -> Bool {
-        states[time] ?? false
-    }
-
-    /// Turns a switch on or off, gets the place when needed, then schedules.
-    func set(_ time: AnsweringTime, isOn: Bool, duaTexts: [String]) async {
-        states[time] = isOn
-        AnsweringSettings.set(time, isOn: isOn)
-
-        if isOn {
-            // Ask for the place each time a switch is turned on, so a trip
-            // to another city is picked up. Keep the old place if this fails.
-            if let location = await LocationService().currentLocation() {
-                AnsweringSettings.location = (location.coordinate.latitude, location.coordinate.longitude)
-                isLocationDenied = false
-            } else if AnsweringSettings.location == nil {
-                // No place at all: the times can't be calculated, so turn it back off.
-                isLocationDenied = true
-                states[time] = false
-                AnsweringSettings.set(time, isOn: false)
-                return
-            }
-            _ = await NotificationService.requestPermissionIfNeeded()
-        }
-        await AnsweringTimeScheduler.reschedule(duaTexts: duaTexts)
-    }
-
-    /// When the next reminder of this kind fires, to show under its switch.
+    /// When the next reminder of this kind fires, or nil without a place.
     func nextDate(of time: AnsweringTime, now: Date = .now) -> Date? {
         guard let location = AnsweringSettings.location else { return nil }
         return AnsweringTimeScheduler.alerts(
@@ -62,11 +39,11 @@ final class AnsweringTimesViewModel {
 
     /// Called when the app opens: update the place (only if already allowed,
     /// so no question pops up) and schedule the next days again.
-    static func refresh(duaTexts: [String]) async {
-        guard !AnsweringSettings.activeTimes.isEmpty else { return }
+    static func refresh(duas: [Dua]) async {
+        guard !AnsweringTimeScheduler.duaTextsByTime(duas).isEmpty else { return }
         if LocationService.isAllowed, let location = await LocationService().currentLocation() {
             AnsweringSettings.location = (location.coordinate.latitude, location.coordinate.longitude)
         }
-        await AnsweringTimeScheduler.reschedule(duaTexts: duaTexts)
+        await AnsweringTimeScheduler.reschedule(duas: duas)
     }
 }
