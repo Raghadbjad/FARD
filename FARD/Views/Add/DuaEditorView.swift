@@ -79,7 +79,11 @@ struct DuaEditorView: View {
             Button("common.save") {
                 if let dua = viewModel.save(in: modelContext) {
                     // Schedule (or update) the dua's notifications in the background.
-                    Task { await NotificationService.updateReminder(for: dua) }
+                    let allDuas = (try? modelContext.fetch(FetchDescriptor<Dua>())) ?? []
+                    Task {
+                        await NotificationService.updateReminder(for: dua)
+                        await AnsweringTimeScheduler.reschedule(duas: allDuas)
+                    }
                 }
                 onClose()
             }

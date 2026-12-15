@@ -35,6 +35,11 @@ struct MainTabView: View {
         .onChange(of: WidgetDataService.items(from: entries), initial: true) { _, items in
             WidgetDataService.save(items)
         }
+        // Prayer times change daily, so the answering-time reminders are
+        // scheduled a few days ahead and topped up each time the app opens.
+        .task {
+            await AnsweringTimesViewModel.refresh(duas: entries)
+        }
     }
 
     @ViewBuilder

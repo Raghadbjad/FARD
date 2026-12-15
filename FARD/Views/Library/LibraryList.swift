@@ -14,6 +14,8 @@ import SwiftUI
 /// (the Sunnahs screen puts today's sunnah there). The library has none.
 struct LibraryList<Header: View>: View {
     let duas: [Dua]
+    /// Tapping a card opens it on the reading screen.
+    let onOpen: (Dua) -> Void
     let onEdit: (Dua) -> Void
     let onDelete: (Dua) -> Void
     @ViewBuilder let header: () -> Header
@@ -35,8 +37,7 @@ struct LibraryList<Header: View>: View {
 
     private func card(for dua: Dua) -> some View {
         DuaCard(dua: dua)
-            // Tapping a card opens it for editing. (v0.3: the Read screen.)
-            .onTapGesture { onEdit(dua) }
+            .onTapGesture { onOpen(dua) }
             .contextMenu { menuButtons(for: dua) }
             .swipeActions(edge: .trailing) {
                 Button("action.delete") { onDelete(dua) }
@@ -74,7 +75,8 @@ struct LibraryList<Header: View>: View {
 
 extension LibraryList where Header == EmptyView {
     /// A list with nothing above the cards (used by the library).
-    init(duas: [Dua], onEdit: @escaping (Dua) -> Void, onDelete: @escaping (Dua) -> Void) {
-        self.init(duas: duas, onEdit: onEdit, onDelete: onDelete) { EmptyView() }
+    init(duas: [Dua], onOpen: @escaping (Dua) -> Void,
+         onEdit: @escaping (Dua) -> Void, onDelete: @escaping (Dua) -> Void) {
+        self.init(duas: duas, onOpen: onOpen, onEdit: onEdit, onDelete: onDelete) { EmptyView() }
     }
 }

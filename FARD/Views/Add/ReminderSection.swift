@@ -6,8 +6,10 @@
 import SwiftUI
 import UIKit
 
-/// "Remind me of this dua" (or sunnah): a switch, the time wheel and the days.
-/// Asks for notification permission the first time the switch is turned on.
+/// "Remind me of this dua" (or sunnah), all in one card:
+/// first the answering times (duas only), then "Custom time" as the last
+/// choice, which opens the time wheel and the days.
+/// Asks for notification permission the first time a reminder is turned on.
 struct ReminderSection: View {
     @Bindable var viewModel: DuaEditorViewModel
     @State private var isPermissionDenied = false
@@ -15,7 +17,19 @@ struct ReminderSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Toggle(viewModel.kind.reminderToggle, isOn: $viewModel.isReminderOn)
+            Text(viewModel.kind.reminderToggle)
+                .font(.headline)
+                .foregroundStyle(AppColors.primaryText)
+                .accessibilityAddTraits(.isHeader)
+
+            // Answering times are for duas only.
+            if viewModel.kind == .dua {
+                AnsweringTimesPicker(viewModel: viewModel)
+                Divider().overlay(AppColors.border)
+            }
+
+            Toggle("reminder.custom", isOn: $viewModel.isReminderOn)
+                .font(.subheadline)
                 .tint(AppColors.accent)
                 .foregroundStyle(AppColors.primaryText)
                 .onChange(of: viewModel.isReminderOn) { _, isOn in

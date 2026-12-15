@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The big card on Home: today's dua (or sunnah), where it is from,
-/// when it was added, and a button to open it.
+/// when it was added, and a button to open it. The whole card opens it too.
 struct TodayCard: View {
     let entry: Dua
     let onOpen: () -> Void
@@ -42,6 +42,10 @@ struct TodayCard: View {
         .background(AppColors.card, in: RoundedRectangle(cornerRadius: 20))
         // The highlighted border from the design marks the main card.
         .overlay(RoundedRectangle(cornerRadius: 20).stroke(AppColors.accentBorder))
+        // A tap anywhere on the card opens it. The heart and the open row
+        // are buttons, so they still win when tapped directly.
+        .contentShape(RoundedRectangle(cornerRadius: 20))
+        .onTapGesture(perform: onOpen)
     }
 
     /// A small dot and "Today's dua" (or "Today's sunnah").

@@ -30,7 +30,7 @@ struct TodayView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 header
-                greeting(at: now)
+                GreetingView(date: now)
 
                 if let dua = TodayViewModel.dailyDua(from: duas, on: now) {
                     TodayCard(entry: dua) { entryToOpen = dua }
@@ -57,8 +57,8 @@ struct TodayView: View {
         .sheet(isPresented: $isAddSheetShown) {
             DuaEditorView(viewModel: DuaEditorViewModel()) { isAddSheetShown = false }
         }
-        .sheet(item: $entryToOpen) { entry in
-            DuaEditorView(viewModel: DuaEditorViewModel(editing: entry)) { entryToOpen = nil }
+        .fullScreenCover(item: $entryToOpen) { entry in
+            ReadView(entry: entry) { entryToOpen = nil }
         }
     }
 
@@ -80,20 +80,6 @@ struct TodayView: View {
                 .foregroundStyle(AppColors.mutedText)
         }
         .padding(.bottom, 12)
-    }
-
-    /// "Good morning" before noon, "Good evening" after.
-    private func greeting(at date: Date) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(TodayViewModel.isMorning(date) ? "today.greeting.morning" : "today.greeting.evening")
-                .font(.largeTitle.weight(.semibold))
-                .foregroundStyle(AppColors.primaryText)
-                .accessibilityAddTraits(.isHeader)
-            Text("today.subtitle")
-                .font(.subheadline)
-                .foregroundStyle(AppColors.mutedText)
-        }
-        .padding(.bottom, 8)
     }
 
     private var collectionsSection: some View {

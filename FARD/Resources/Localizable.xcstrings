@@ -1092,6 +1092,174 @@
           }
         }
       }
+    },
+    "answering.title": {
+      "comment": "Reminders screen: section title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقات الإجابة"
+          }
+        }
+      }
+    },
+    "answering.lastThird": {
+      "comment": "Switch and notification title: last third of the night",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الثلث الأخير من الليل"
+          }
+        }
+      }
+    },
+    "answering.adhan": {
+      "comment": "Switch and notification title: between adhan and iqama",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بين الأذان والإقامة"
+          }
+        }
+      }
+    },
+    "answering.fridayHour": {
+      "comment": "Switch and notification title: Friday's last hour",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر ساعة من يوم الجمعة"
+          }
+        }
+      }
+    },
+    "answering.adhan.detail": {
+      "comment": "Line under the adhan switch",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مع كل أذان"
+          }
+        }
+      }
+    },
+    "answering.locationDenied": {
+      "comment": "Shown when location is off for the app",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نحتاج موقعك لحساب مواقيت الصلاة. فعّل الموقع لتطبيق فرد من الإعدادات."
+          }
+        }
+      }
+    },
+    "answering.hint": {
+      "comment": "Reminders screen when no dua has an answering time",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح أي دعاء واختر له وقتًا من أوقات الإجابة، ليصلك هو بالذات في ذلك الوقت."
+          }
+        }
+      }
+    },
+    "reminder.custom": {
+      "comment": "Last reminder choice: pick your own time and days",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت مخصص"
+          }
+        }
+      }
+    },
+    "common.close": {
+      "comment": "Close button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
+          }
+        }
+      }
+    },
+    "read.count": {
+      "comment": "Big button on the reading screen: count one more repetition",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكرار"
+          }
+        }
+      }
+    },
+    "read.countLabel %lld": {
+      "comment": "VoiceOver: how many times it was repeated",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد التكرار: %lld"
+          }
+        }
+      }
+    },
+    "read.reset": {
+      "comment": "VoiceOver: reset the counter to zero",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفير العداد"
+          }
+        }
+      }
+    },
+    "answering.lastThirdAlert": {
+      "comment": "Reminders screen: switch for an alert when the last third of the night begins",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نبّهني ببداية الثلث الأخير من الليل"
+          }
+        }
+      }
+    },
+    "answering.lastThirdStarted": {
+      "comment": "Notification title when the last third of the night begins",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدأ الثلث الأخير من الليل"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

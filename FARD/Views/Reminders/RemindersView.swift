@@ -6,16 +6,17 @@
 import SwiftUI
 import SwiftData
 
-/// All the duas and sunnahs that have a reminder, each like an alarm row.
+/// The answering times on top, then every dua or sunnah that has a
+/// reminder or an answering time, each like an alarm row.
 struct RemindersView: View {
     @Query(sort: \Dua.createdAt, order: .reverse) private var duas: [Dua]
 
     @State private var isAddSheetShown = false
     @State private var duaToEdit: Dua?
 
-    /// Only duas that ever had a reminder (on or off).
+    /// Only entries that ever had a reminder (on or off) or an answering time.
     private var duasWithReminders: [Dua] {
-        duas.filter { $0.reminder != nil }
+        duas.filter { $0.reminder != nil || !$0.answeringTimes.isEmpty }
     }
 
     var body: some View {
@@ -26,17 +27,18 @@ struct RemindersView: View {
                 .font(.footnote)
                 .foregroundStyle(AppColors.mutedText)
 
-            if duasWithReminders.isEmpty {
-                emptyState
-            } else {
-                ScrollView {
-                    LazyVStack(spacing: 12) {
-                        ForEach(duasWithReminders) { dua in
-                            ReminderRow(dua: dua) { duaToEdit = dua }
-                        }
+            ScrollView {
+                LazyVStack(spacing: 12) {
+                    AnsweringTimesSection(duas: duas)
+
+                    if duasWithReminders.isEmpty {
+                        emptyState
                     }
-                    .padding(.vertical, 12)
+                    ForEach(duasWithReminders) { dua in
+                        ReminderRow(dua: dua) { duaToEdit = dua }
+                    }
                 }
+                .padding(.vertical, 12)
             }
         }
         .padding(.horizontal, 24)
@@ -70,7 +72,8 @@ struct RemindersView: View {
                 .foregroundStyle(AppColors.mutedText)
         }
         .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 40)
     }
 }
 

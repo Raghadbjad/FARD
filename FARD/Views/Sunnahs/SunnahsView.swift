@@ -15,6 +15,7 @@ struct SunnahsView: View {
 
     @State private var isAddSheetShown = false
     @State private var sunnahToEdit: Dua?
+    @State private var sunnahToRead: Dua?
     @State private var sunnahToDelete: Dua?
 
     private var sunnahs: [Dua] {
@@ -31,6 +32,7 @@ struct SunnahsView: View {
             } else {
                 LibraryList(
                     duas: sunnahs,
+                    onOpen: { sunnahToRead = $0 },
                     onEdit: { sunnahToEdit = $0 },
                     onDelete: { sunnahToDelete = $0 }
                 ) {
@@ -45,6 +47,9 @@ struct SunnahsView: View {
         }
         .sheet(item: $sunnahToEdit) { sunnah in
             DuaEditorView(viewModel: DuaEditorViewModel(editing: sunnah)) { sunnahToEdit = nil }
+        }
+        .fullScreenCover(item: $sunnahToRead) { sunnah in
+            ReadView(entry: sunnah) { sunnahToRead = nil }
         }
         .deleteEntryDialog(for: $sunnahToDelete)
     }
@@ -69,7 +74,7 @@ struct SunnahsView: View {
     private var dailySunnah: some View {
         VStack(alignment: .leading, spacing: 20) {
             if let sunnah = TodayViewModel.dailyDua(from: sunnahs, on: .now) {
-                DailyDuaCard(dua: sunnah) { sunnahToEdit = sunnah }
+                DailyDuaCard(dua: sunnah) { sunnahToRead = sunnah }
             }
             Text("sunnahs.mine")
                 .font(.headline)
