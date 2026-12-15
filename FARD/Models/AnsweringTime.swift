@@ -38,6 +38,12 @@ struct AnsweringAlert: Equatable {
 enum AnsweringSettings {
     private static let defaults = UserDefaults.standard
 
+    /// The separate "the last third has started" alert (no dua in it).
+    static var isLastThirdAlertOn: Bool {
+        get { defaults.bool(forKey: "lastThirdAlert") }
+        set { defaults.set(newValue, forKey: "lastThirdAlert") }
+    }
+
     /// The last place we got from the phone, or nil if we never asked.
     static var location: (latitude: Double, longitude: Double)? {
         get {

@@ -1188,6 +1188,78 @@
           }
         }
       }
+    },
+    "common.close": {
+      "comment": "Close button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
+          }
+        }
+      }
+    },
+    "read.count": {
+      "comment": "Big button on the reading screen: count one more repetition",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكرار"
+          }
+        }
+      }
+    },
+    "read.countLabel %lld": {
+      "comment": "VoiceOver: how many times it was repeated",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد التكرار: %lld"
+          }
+        }
+      }
+    },
+    "read.reset": {
+      "comment": "VoiceOver: reset the counter to zero",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفير العداد"
+          }
+        }
+      }
+    },
+    "answering.lastThirdAlert": {
+      "comment": "Reminders screen: switch for an alert when the last third of the night begins",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نبّهني ببداية الثلث الأخير من الليل"
+          }
+        }
+      }
+    },
+    "answering.lastThirdStarted": {
+      "comment": "Notification title when the last third of the night begins",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدأ الثلث الأخير من الليل"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -17,6 +17,7 @@ struct LibraryView: View {
     @Bindable var viewModel: LibraryViewModel
     @State private var isAddSheetShown = false
     @State private var duaToEdit: Dua?
+    @State private var duaToRead: Dua?
     @State private var duaToDelete: Dua?
     @State private var collectionToRename: DuaCollection?
     @State private var collectionToDelete: DuaCollection?
@@ -45,6 +46,7 @@ struct LibraryView: View {
             } else {
                 LibraryList(
                     duas: visibleDuas,
+                    onOpen: { duaToRead = $0 },
                     onEdit: { duaToEdit = $0 },
                     onDelete: { duaToDelete = $0 }
                 )
@@ -59,6 +61,9 @@ struct LibraryView: View {
             DuaEditorView(viewModel: DuaEditorViewModel(editing: dua)) {
                 duaToEdit = nil
             }
+        }
+        .fullScreenCover(item: $duaToRead) { dua in
+            ReadView(entry: dua) { duaToRead = nil }
         }
         .modifier(CollectionActions(
             collectionToRename: $collectionToRename,

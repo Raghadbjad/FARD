@@ -12,6 +12,7 @@ struct AnsweringTimesSection: View {
     /// All saved entries, to see which answering times are used.
     let duas: [Dua]
     @State private var viewModel = AnsweringTimesViewModel()
+    @State private var isStartAlertOn = AnsweringSettings.isLastThirdAlertOn
 
     private var usedTimes: [AnsweringTime] {
         let used = AnsweringTimeScheduler.duaTextsByTime(duas).keys
@@ -25,8 +26,17 @@ struct AnsweringTimesSection: View {
                 .foregroundStyle(AppColors.primaryText)
                 .accessibilityAddTraits(.isHeader)
 
+            startAlertToggle
+            Divider().overlay(AppColors.border)
+
             if usedTimes.isEmpty {
                 Text("answering.hint")
+                    .font(.footnote)
+                    .foregroundStyle(AppColors.mutedText)
+            }
+
+            if viewModel.isLocationDenied {
+                Text("answering.locationDenied")
                     .font(.footnote)
                     .foregroundStyle(AppColors.mutedText)
             }
@@ -48,6 +58,39 @@ struct AnsweringTimesSection: View {
         .padding(18)
         .background(AppColors.card, in: RoundedRectangle(cornerRadius: 20))
         .overlay(RoundedRectangle(cornerRadius: 20).stroke(AppColors.accentBorder))
+    }
+
+    /// The separate alert when the last third of the night begins.
+    private var startAlertToggle: some View {
+        Toggle(isOn: $isStartAlertOn) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("answering.lastThirdAlert")
+                    .font(.subheadline)
+                    .foregroundStyle(AppColors.primaryText)
+                if isStartAlertOn, let date = viewModel.nextDate(of: .lastThird) {
+                    Text(date, format: .dateTime.weekday(.wide).hour().minute())
+                        .font(.footnote)
+                        .foregroundStyle(AppColors.accent)
+                }
+            }
+        }
+        .tint(AppColors.accent)
+        .onChange(of: isStartAlertOn) { _, isOn in
+            Task { await startAlertChanged(isOn) }
+        }
+    }
+
+    /// Saves the choice; turning it on needs the place and notifications.
+    private func startAlertChanged(_ isOn: Bool) async {
+        if isOn {
+            guard await viewModel.updateLocation() else {
+                isStartAlertOn = false
+                return
+            }
+            _ = await NotificationService.requestPermissionIfNeeded()
+        }
+        AnsweringSettings.isLastThirdAlertOn = isOn
+        await AnsweringTimeScheduler.reschedule(duas: duas)
     }
 
     /// When the time comes next (the adhan one comes 5 times a day).

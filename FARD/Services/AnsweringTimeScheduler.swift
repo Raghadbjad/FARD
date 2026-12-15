@@ -60,16 +60,23 @@ enum AnsweringTimeScheduler {
         center.removePendingNotificationRequests(withIdentifiers: oldIDs)
 
         let textsByTime = duaTextsByTime(duas)
-        guard let location = AnsweringSettings.location, !textsByTime.isEmpty else { return }
+        let isStartAlertOn = AnsweringSettings.isLastThirdAlertOn
+        guard let location = AnsweringSettings.location, !textsByTime.isEmpty || isStartAlertOn else { return }
+
+        var neededTimes = Set(textsByTime.keys)
+        if isStartAlertOn { neededTimes.insert(.lastThird) }
 
         let calendar = Calendar.current
         func upcoming(days: Int) -> [AnsweringAlert] {
-            alerts(for: Set(textsByTime.keys), from: now, days: days,
+            alerts(for: neededTimes, from: now, days: days,
                    latitude: location.latitude, longitude: location.longitude,
                    method: .forRegion(Locale.current.region?.identifier), calendar: calendar)
         }
         func count(_ alerts: [AnsweringAlert]) -> Int {
-            alerts.reduce(0) { $0 + (textsByTime[$1.time]?.count ?? 0) }
+            alerts.reduce(0) { total, alert in
+                let startAlert = isStartAlertOn && alert.time == .lastThird ? 1 : 0
+                return total + (textsByTime[alert.time]?.count ?? 0) + startAlert
+            }
         }
 
         // With many duas, schedule fewer days so we stay under the iOS limit.
@@ -82,9 +89,14 @@ enum AnsweringTimeScheduler {
 
         var index = 0
         for moment in moments {
-            for text in textsByTime[moment.time] ?? [] where index < maxNotifications {
+            // The start alert has a title only; the dua alerts show the dua.
+            var bodies = textsByTime[moment.time] ?? []
+            if isStartAlertOn && moment.time == .lastThird { bodies.insert("", at: 0) }
+
+            for text in bodies where index < maxNotifications {
                 let content = UNMutableNotificationContent()
-                content.title = String(localized: moment.time.titleKey)
+                let title: String.LocalizationValue = text.isEmpty ? "answering.lastThirdStarted" : moment.time.titleKey
+                content.title = String(localized: title)
                 content.body = text
                 content.sound = .default
 

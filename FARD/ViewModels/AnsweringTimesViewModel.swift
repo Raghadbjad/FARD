@@ -40,7 +40,9 @@ final class AnsweringTimesViewModel {
     /// Called when the app opens: update the place (only if already allowed,
     /// so no question pops up) and schedule the next days again.
     static func refresh(duas: [Dua]) async {
-        guard !AnsweringTimeScheduler.duaTextsByTime(duas).isEmpty else { return }
+        let isAnythingOn = AnsweringSettings.isLastThirdAlertOn
+            || !AnsweringTimeScheduler.duaTextsByTime(duas).isEmpty
+        guard isAnythingOn else { return }
         if LocationService.isAllowed, let location = await LocationService().currentLocation() {
             AnsweringSettings.location = (location.coordinate.latitude, location.coordinate.longitude)
         }
