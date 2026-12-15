@@ -44,7 +44,10 @@ struct PeopleTests {
         let texts = AnsweringTimeScheduler.textsByTime(duas: [], people: [mother, friend])
         #expect(texts[.adhan]?.count == 1)
         #expect(texts[.adhan]?.first?.contains("أمي") == true)
-        #expect(texts[.fridayHour] == ["ادعُ لـ صديقتي"])
+        // String(localized:) wraps the name in invisible direction marks
+        // (U+2068 / U+2069), so we remove them before comparing.
+        let fridayTexts = texts[.fridayHour]?.map { $0.filter { $0 != "\u{2068}" && $0 != "\u{2069}" } }
+        #expect(fridayTexts == ["ادعُ لـ صديقتي"])
         #expect(texts[.lastThird] == nil)
     }
 }
