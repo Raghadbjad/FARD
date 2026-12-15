@@ -804,6 +804,150 @@
           }
         }
       }
+    },
+    "editor.newSunnahTitle": {
+      "comment": "Writing screen title for a new sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة جديدة"
+          }
+        }
+      }
+    },
+    "editor.editSunnahTitle": {
+      "comment": "Writing screen title when editing a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل السنة"
+          }
+        }
+      }
+    },
+    "editor.sunnahPlaceholder": {
+      "comment": "Placeholder in the empty text box for a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب السنة هنا"
+          }
+        }
+      }
+    },
+    "editor.sunnahTextLabel": {
+      "comment": "VoiceOver label of the sunnah text box",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص السنة"
+          }
+        }
+      }
+    },
+    "reminder.sunnahToggle": {
+      "comment": "Switch that turns on a sunnah's reminder",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني بهذه السنة"
+          }
+        }
+      }
+    },
+    "delete.sunnahConfirmTitle": {
+      "comment": "Title of the dialog before deleting a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذه السنة؟"
+          }
+        }
+      }
+    },
+    "sunnahs.subtitle": {
+      "comment": "Line under the Sunnahs title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحيِ سنة اليوم"
+          }
+        }
+      }
+    },
+    "sunnahs.mine": {
+      "comment": "Section title above the user's own sunnahs",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنني"
+          }
+        }
+      }
+    },
+    "sunnahs.add": {
+      "comment": "VoiceOver label of the + button on the Sunnahs screen",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة سنة"
+          }
+        }
+      }
+    },
+    "sunnahs.empty.title": {
+      "comment": "Sunnahs screen when nothing is saved yet",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد سنن بعد"
+          }
+        }
+      }
+    },
+    "sunnahs.empty.message": {
+      "comment": "Sunnahs screen hint when empty",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب سنة تريد إحياءها، وسيظهر لك هنا كل يوم سنة منها."
+          }
+        }
+      }
+    },
+    "reminders.sunnahBadge": {
+      "comment": "Small label on a reminder row that belongs to a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
