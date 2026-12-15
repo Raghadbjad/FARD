@@ -1452,6 +1452,78 @@
           }
         }
       }
+    },
+    "welcome.tagline": {
+      "comment": "Welcome screen line under the app name",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساحتك الخاصة\nلما تريد أن تناجي به ربك"
+          }
+        }
+      }
+    },
+    "welcome.feature.save": {
+      "comment": "Welcome feature line",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ ما يلامس قلبك"
+          }
+        }
+      }
+    },
+    "welcome.feature.remind": {
+      "comment": "Welcome feature line",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني بالدعاء في وقتي"
+          }
+        }
+      }
+    },
+    "welcome.feature.sunnah": {
+      "comment": "Welcome feature line",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحيِ سنة مهجورة كل يوم"
+          }
+        }
+      }
+    },
+    "welcome.start": {
+      "comment": "Welcome button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ"
+          }
+        }
+      }
+    },
+    "welcome.privacy": {
+      "comment": "Welcome note under the button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدعيتك تبقى على جهازك، وتخصّك وحدك"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
