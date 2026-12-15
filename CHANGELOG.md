@@ -7,6 +7,7 @@ All notable changes to FARD, one section per version.
 - A sunnah can have a reminder like a dua; the Reminders screen shows both, with a small "sunnah" label
 - One of the user's sunnahs, picked at random once a day, at the top of the Sunnahs tab
 - Library and Today's daily dua show duas only; existing duas are kept as duas
+- New Home: a greeting that follows the time of day, today's dua and today's sunnah with where they are from and when they were added, the next reminder, the user's collections (tap one to open it in the library), and a big "Add a dua" button
 
 ## v0.6 · Collections
 - The user can group duas in collections they name ("duas for my family", "provision"…); one dua can be in several
