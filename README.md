@@ -55,9 +55,11 @@ FARD/
 | v0.6 ✅ | Collections for duas |
 | v0.7 | Sunnahs written by the user, daily sunnah, reminders |
 | v0.8 | Home Screen widget (random duas and sunnahs) |
+| v0.9 | Pin favorite duas to the top of the library |
+| v0.10 | Reminders at the times duas are answered (last third of the night, between adhan and iqama, Friday's last hour) |
+| v0.11 | A list of people the user promised to pray for, with a gentle reminder |
 | Next | Read screen |
 | Next | Share Extension (text and links) |
-| Next | Last-third-of-the-night reminder |
 | v1.0 | Welcome screen, polish, accessibility, App Store prep |
 
 ## Privacy
