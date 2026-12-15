@@ -39,4 +39,14 @@ struct LibrarySearchTests {
         #expect(visible.count == 1)
         #expect(visible.first?.text == "first")
     }
+
+    @Test func favoritesComeFirst() {
+        let newest = Dua(text: "newest")
+        let favorite = Dua(text: "favorite", isFavorite: true)
+        let oldest = Dua(text: "oldest")
+
+        let visible = LibraryViewModel().visibleDuas(from: [newest, favorite, oldest])
+
+        #expect(visible.map(\.text) == ["favorite", "newest", "oldest"])
+    }
 }

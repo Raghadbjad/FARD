@@ -181,18 +181,6 @@
         }
       }
     },
-    "dua.favoriteBadge": {
-      "comment": "Small label under a favorite dua",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مفضلة"
-          }
-        }
-      }
-    },
     "action.favorite": {
       "comment": "Mark dua as favorite",
       "extractionState": "manual",

@@ -15,7 +15,12 @@ struct TodayCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            label
+            HStack {
+                label
+                Spacer()
+                FavoriteButton(entry: entry)
+                    .padding(.vertical, -12)
+            }
 
             Text(entry.text)
                 .font(AppFonts.dua(size: isDua ? 26 : 22))

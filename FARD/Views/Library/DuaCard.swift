@@ -5,13 +5,13 @@
 
 import SwiftUI
 
-/// One dua in the library list: the text in Amiri, and a small
-/// "favorite" label under it when the dua is a favorite.
+/// One dua (or sunnah) in a list: the text in Amiri, and a heart
+/// to add it to the favorites (filled when it is one).
 struct DuaCard: View {
     let dua: Dua
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        HStack(alignment: .top, spacing: 4) {
             Text(dua.text)
                 .font(AppFonts.dua(size: 20))
                 .foregroundStyle(AppColors.primaryText)
@@ -20,16 +20,13 @@ struct DuaCard: View {
                 .lineLimit(4)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            if dua.isFavorite {
-                Text("dua.favoriteBadge")
-                    .font(.footnote)
-                    .foregroundStyle(AppColors.accent)
-            }
+            FavoriteButton(entry: dua)
+                // Pulls the heart into the corner without shrinking its tap area.
+                .padding(.top, -8)
+                .padding(.trailing, -10)
         }
         .padding(18)
         .background(AppColors.card, in: RoundedRectangle(cornerRadius: 20))
         .overlay(RoundedRectangle(cornerRadius: 20).stroke(AppColors.border))
-        // VoiceOver reads the text and the favorite label as one item.
-        .accessibilityElement(children: .combine)
     }
 }
