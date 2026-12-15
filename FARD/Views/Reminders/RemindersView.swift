@@ -6,7 +6,7 @@
 import SwiftUI
 import SwiftData
 
-/// All the duas that have a reminder, each like an alarm row.
+/// All the duas and sunnahs that have a reminder, each like an alarm row.
 struct RemindersView: View {
     @Query(sort: \Dua.createdAt, order: .reverse) private var duas: [Dua]
 

@@ -8,18 +8,23 @@ import SwiftData
 
 /// "My library": every saved dua, with search, favorites, edit and delete.
 struct LibraryView: View {
-    @Environment(\.modelContext) private var modelContext
-
-    /// All saved duas, newest first. SwiftData keeps this list up to date.
-    @Query(sort: \Dua.createdAt, order: .reverse) private var duas: [Dua]
+    /// Everything saved, newest first. SwiftData keeps this list up to date.
+    @Query(sort: \Dua.createdAt, order: .reverse) private var entries: [Dua]
     @Query(sort: \DuaCollection.createdAt) private var collections: [DuaCollection]
 
-    @State private var viewModel = LibraryViewModel()
+    /// Search and filter. Owned by the tab view, so they are kept when
+    /// switching tabs and Home can pick a collection.
+    @Bindable var viewModel: LibraryViewModel
     @State private var isAddSheetShown = false
     @State private var duaToEdit: Dua?
     @State private var duaToDelete: Dua?
     @State private var collectionToRename: DuaCollection?
     @State private var collectionToDelete: DuaCollection?
+
+    /// The library shows duas only; sunnahs have their own tab.
+    private var duas: [Dua] {
+        entries.filter { $0.kind == .dua }
+    }
 
     var body: some View {
         let visibleDuas = viewModel.visibleDuas(from: duas)
@@ -60,16 +65,7 @@ struct LibraryView: View {
             collectionToDelete: $collectionToDelete,
             onDeleted: { viewModel.filter = .all }
         ))
-        .confirmationDialog(
-            "delete.confirmTitle",
-            isPresented: isDeleteDialogShown,
-            titleVisibility: .visible,
-            presenting: duaToDelete
-        ) { dua in
-            Button("action.delete", role: .destructive) { delete(dua) }
-        } message: { _ in
-            Text("delete.confirmMessage")
-        }
+        .deleteEntryDialog(for: $duaToDelete)
     }
 
     private var header: some View {
@@ -91,30 +87,10 @@ struct LibraryView: View {
             .background(AppColors.card, in: RoundedRectangle(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(AppColors.border))
     }
-
-    /// The dialog is shown while there is a dua waiting to be deleted.
-    private var isDeleteDialogShown: Binding<Bool> {
-        Binding(
-            get: { duaToDelete != nil },
-            set: { isShown in
-                if !isShown { duaToDelete = nil }
-            }
-        )
-    }
-
-    private func delete(_ dua: Dua) {
-        // Stop its reminder first, or the notification would keep coming.
-        if let key = dua.reminderKey {
-            NotificationService.cancelReminder(key: key)
-        }
-        modelContext.delete(dua)
-        try? modelContext.save()
-        duaToDelete = nil
-    }
 }
 
 #Preview {
-    LibraryView()
+    LibraryView(viewModel: LibraryViewModel())
         .modelContainer(for: Dua.self, inMemory: true)
         .background(AppColors.background)
         .environment(\.layoutDirection, .rightToLeft)

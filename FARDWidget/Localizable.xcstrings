@@ -1,0 +1,78 @@
+{
+  "sourceLanguage": "ar",
+  "strings": {
+    "widget.name": {
+      "comment": "Widget name in the widget gallery",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فَرْد"
+          }
+        }
+      }
+    },
+    "widget.description": {
+      "comment": "Widget description in the widget gallery",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدعية وسنن عشوائية من مكتبتك"
+          }
+        }
+      }
+    },
+    "widget.appName": {
+      "comment": "App name on the empty widget",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فَرْد"
+          }
+        }
+      }
+    },
+    "widget.empty": {
+      "comment": "Widget text before anything is saved",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ أدعيتك وسننك في فَرْد لتظهر هنا"
+          }
+        }
+      }
+    },
+    "widget.dua": {
+      "comment": "Small label above a dua in the widget",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعاء"
+          }
+        }
+      }
+    },
+    "widget.sunnah": {
+      "comment": "Small label above a sunnah in the widget",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

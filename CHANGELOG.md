@@ -2,6 +2,19 @@
 
 All notable changes to FARD, one section per version.
 
+## v0.8 · Widget
+- Home Screen widget with random duas and sunnahs from the user's own library, refreshed every 2 hours
+- Small: one text (switches between a dua and a sunnah); medium: a dua and a sunnah side by side; large: up to 3 duas and 2 sunnahs
+- The app shares only the texts with the widget, through an App Group on the device; nothing leaves the phone
+
+## v0.7 · Sunnahs
+- Sunnahs tab: the user writes the sunnahs they want to revive with the same writing screen (type, paste or from an image), with no source field
+- A sunnah can have a reminder like a dua; the Reminders screen shows both, with a small "sunnah" label
+- One of the user's sunnahs, picked at random once a day, at the top of the Sunnahs tab
+- Library and Today's daily dua show duas only; existing duas are kept as duas
+- New Home: a greeting that follows the time of day, today's dua and today's sunnah with where they are from and when they were added, the next reminder, the user's collections (tap one to open it in the library), and a big "Add a dua" button
+- A heart on every dua and sunnah card adds it to the favorites; favorites are pinned to the top of the library
+
 ## v0.6 · Collections
 - The user can group duas in collections they name ("duas for my family", "provision"…); one dua can be in several
 - Suggested names create a collection in one tap; "New collection" takes any name

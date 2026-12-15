@@ -24,10 +24,12 @@ final class LibraryViewModel {
     var filter: LibraryFilter = .all
 
     /// Returns only the duas that match the current filter and search text.
+    /// Favorites come first; otherwise the order stays as given (newest first).
     func visibleDuas(from duas: [Dua]) -> [Dua] {
-        duas.filter { dua in
+        let matching = duas.filter { dua in
             passesFilter(dua) && Self.text(dua.text, matches: searchText)
         }
+        return matching.filter(\.isFavorite) + matching.filter { !$0.isFavorite }
     }
 
     private func passesFilter(_ dua: Dua) -> Bool {

@@ -15,7 +15,12 @@ enum TodayViewModel {
         guard !duas.isEmpty else { return nil }
 
         // A fixed order, so the pick does not depend on how the list was sorted.
-        let ordered = duas.sorted { $0.createdAt < $1.createdAt }
+        // Two duas saved at the same moment are ordered by their text.
+        let ordered = duas.sorted { first, second in
+            first.createdAt == second.createdAt
+                ? first.text < second.text
+                : first.createdAt < second.createdAt
+        }
         let index = Int(dayHash(dayNumber(of: date, calendar: calendar)) % UInt64(ordered.count))
         return ordered[index]
     }
@@ -36,6 +41,12 @@ enum TodayViewModel {
             }
         }
         return best
+    }
+
+    /// Morning is from 4 AM to noon; it picks "Good morning" or "Good evening".
+    /// After midnight it is still "evening" until 4 AM.
+    static func isMorning(_ date: Date, calendar: Calendar = .current) -> Bool {
+        (4..<12).contains(calendar.component(.hour, from: date))
     }
 
     /// Counts days from a fixed date, so each calendar day has its own number.

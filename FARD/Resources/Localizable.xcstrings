@@ -181,18 +181,6 @@
         }
       }
     },
-    "dua.favoriteBadge": {
-      "comment": "Small label under a favorite dua",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مفضلة"
-          }
-        }
-      }
-    },
     "action.favorite": {
       "comment": "Mark dua as favorite",
       "extractionState": "manual",
@@ -801,6 +789,306 @@
           "stringUnit": {
             "state": "translated",
             "value": "الهداية"
+          }
+        }
+      }
+    },
+    "editor.newSunnahTitle": {
+      "comment": "Writing screen title for a new sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة جديدة"
+          }
+        }
+      }
+    },
+    "editor.editSunnahTitle": {
+      "comment": "Writing screen title when editing a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل السنة"
+          }
+        }
+      }
+    },
+    "editor.sunnahPlaceholder": {
+      "comment": "Placeholder in the empty text box for a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب السنة هنا"
+          }
+        }
+      }
+    },
+    "editor.sunnahTextLabel": {
+      "comment": "VoiceOver label of the sunnah text box",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص السنة"
+          }
+        }
+      }
+    },
+    "reminder.sunnahToggle": {
+      "comment": "Switch that turns on a sunnah's reminder",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني بهذه السنة"
+          }
+        }
+      }
+    },
+    "delete.sunnahConfirmTitle": {
+      "comment": "Title of the dialog before deleting a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذه السنة؟"
+          }
+        }
+      }
+    },
+    "sunnahs.subtitle": {
+      "comment": "Line under the Sunnahs title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحيِ سنة اليوم"
+          }
+        }
+      }
+    },
+    "sunnahs.mine": {
+      "comment": "Section title above the user's own sunnahs",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنن"
+          }
+        }
+      }
+    },
+    "sunnahs.add": {
+      "comment": "VoiceOver label of the + button on the Sunnahs screen",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة سنة"
+          }
+        }
+      }
+    },
+    "sunnahs.empty.title": {
+      "comment": "Sunnahs screen when nothing is saved yet",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد سنن بعد"
+          }
+        }
+      }
+    },
+    "sunnahs.empty.message": {
+      "comment": "Sunnahs screen hint when empty",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب سنة تريد إحياءها، وسيظهر لك هنا كل يوم سنة منها."
+          }
+        }
+      }
+    },
+    "reminders.sunnahBadge": {
+      "comment": "Small label on a reminder row that belongs to a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة"
+          }
+        }
+      }
+    },
+    "today.tagline": {
+      "comment": "Small line under the app name on Home",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكانك الخاص"
+          }
+        }
+      }
+    },
+    "today.greeting.morning": {
+      "comment": "Home greeting before noon",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صباح الخير"
+          }
+        }
+      }
+    },
+    "today.greeting.evening": {
+      "comment": "Home greeting from noon",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساء الخير"
+          }
+        }
+      }
+    },
+    "today.subtitle": {
+      "comment": "Line under the Home greeting",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شيءٌ حفظته، عاد إليك اليوم"
+          }
+        }
+      }
+    },
+    "today.dailyDuaLabel": {
+      "comment": "Small label on the Home dua card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعاء اليوم"
+          }
+        }
+      }
+    },
+    "today.dailySunnahLabel": {
+      "comment": "Small label on the Home sunnah card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة اليوم"
+          }
+        }
+      }
+    },
+    "today.fromCollection %@": {
+      "comment": "Card detail: the collection the dua is in",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من «%@»"
+          }
+        }
+      }
+    },
+    "today.addedAgo %@": {
+      "comment": "Card detail: when the dua was added, e.g. 'منذ ٣ أسابيع'",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضفته %@"
+          }
+        }
+      }
+    },
+    "today.openDua": {
+      "comment": "Button on the Home dua card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الدعاء"
+          }
+        }
+      }
+    },
+    "today.openSunnah": {
+      "comment": "Button on the Home sunnah card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح السنة"
+          }
+        }
+      }
+    },
+    "today.collections": {
+      "comment": "Home section title above the user's collections",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعاتك"
+          }
+        }
+      }
+    },
+    "today.allCollections": {
+      "comment": "Link to see all collections in the library",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل المجموعات"
+          }
+        }
+      }
+    },
+    "today.addDua": {
+      "comment": "Big add button at the bottom of Home",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف دعاءً"
           }
         }
       }
