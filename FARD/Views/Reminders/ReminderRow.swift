@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// One reminder: big time, an on/off switch, the dua text and the days.
+/// One reminder: big time, an on/off switch, the dua (or sunnah) text and the days.
 /// Tapping the row opens the dua to change its reminder.
 struct ReminderRow: View {
     let dua: Dua
@@ -30,9 +30,16 @@ struct ReminderRow: View {
                     .lineLimit(2)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Text(reminder.daysText())
-                    .font(.footnote)
-                    .foregroundStyle(AppColors.accent)
+                HStack(spacing: 8) {
+                    Text(reminder.daysText())
+                        .foregroundStyle(AppColors.accent)
+                    // Tells sunnah reminders apart from dua reminders.
+                    if dua.kind == .sunnah {
+                        Text("reminders.sunnahBadge")
+                            .foregroundStyle(AppColors.mutedText)
+                    }
+                }
+                .font(.footnote)
             }
             .padding(18)
             .background(AppColors.card, in: RoundedRectangle(cornerRadius: 20))

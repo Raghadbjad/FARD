@@ -9,7 +9,9 @@ import SwiftData
 /// The home tab: one of the user's own duas, picked at random once a day,
 /// and the next reminder.
 struct TodayView: View {
-    @Query private var duas: [Dua]
+    /// Duas and sunnahs. Today's pick uses duas only;
+    /// the next reminder can be either.
+    @Query private var entries: [Dua]
 
     @State private var isAddSheetShown = false
     @State private var duaToEdit: Dua?
@@ -22,13 +24,13 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: 16) {
                 header
 
-                if let dua = TodayViewModel.dailyDua(from: duas, on: now) {
+                if let dua = TodayViewModel.dailyDua(from: entries.filter { $0.kind == .dua }, on: now) {
                     DailyDuaCard(dua: dua) { duaToEdit = dua }
                 } else {
                     emptyCard
                 }
 
-                if let next = TodayViewModel.nextReminder(from: duas, after: now) {
+                if let next = TodayViewModel.nextReminder(from: entries, after: now) {
                     NextReminderCard(dua: next.dua, date: next.date)
                 }
             }

@@ -7,6 +7,8 @@ import SwiftUI
 
 /// The round light-blue "+" button from the design. It opens the add sheet.
 struct AddDuaButton: View {
+    /// What VoiceOver says, e.g. "Add dua" or "Add sunnah".
+    var label: LocalizedStringKey = "library.add"
     let action: () -> Void
 
     var body: some View {
@@ -18,6 +20,6 @@ struct AddDuaButton: View {
                 .background(AppColors.accent, in: Circle())
         }
         // The icon has no text, so VoiceOver needs a label.
-        .accessibilityLabel(Text("library.add"))
+        .accessibilityLabel(Text(label))
     }
 }
