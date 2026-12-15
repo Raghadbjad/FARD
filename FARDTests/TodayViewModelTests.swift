@@ -62,5 +62,6 @@ struct TodayViewModelTests {
         #expect(TodayViewModel.isMorning(date(day: 14, hour: 11), calendar: calendar))
         #expect(!TodayViewModel.isMorning(date(day: 14, hour: 12), calendar: calendar))
         #expect(!TodayViewModel.isMorning(date(day: 14, hour: 22), calendar: calendar))
+        #expect(!TodayViewModel.isMorning(date(day: 14, hour: 1), calendar: calendar))
     }
 }

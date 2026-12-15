@@ -38,9 +38,10 @@ enum TodayViewModel {
         return best
     }
 
-    /// Morning is before noon; it picks "Good morning" or "Good evening".
+    /// Morning is from 4 AM to noon; it picks "Good morning" or "Good evening".
+    /// After midnight it is still "evening" until 4 AM.
     static func isMorning(_ date: Date, calendar: Calendar = .current) -> Bool {
-        calendar.component(.hour, from: date) < 12
+        (4..<12).contains(calendar.component(.hour, from: date))
     }
 
     /// Counts days from a fixed date, so each calendar day has its own number.
