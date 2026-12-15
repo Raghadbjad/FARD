@@ -4,7 +4,7 @@
 //
 
 import SwiftUI
-// Needed for `persistentModelID` when Home opens a collection in the library.
+// Needed for @Query and for `persistentModelID` (Home opens a collection in the library).
 import SwiftData
 
 /// The root screen: shows the selected section with the tab bar under it.
@@ -14,6 +14,9 @@ struct MainTabView: View {
     /// The library's search and filter live here, so Home can open
     /// the library already filtered to a collection.
     @State private var libraryViewModel = LibraryViewModel()
+
+    /// Every saved dua and sunnah, only to keep the widget up to date.
+    @Query(sort: \Dua.createdAt, order: .reverse) private var entries: [Dua]
 
     var body: some View {
         ZStack {
@@ -26,6 +29,11 @@ struct MainTabView: View {
         // so nothing is hidden behind it.
         .safeAreaInset(edge: .bottom, spacing: 0) {
             FardTabBar(selectedTab: $selectedTab)
+        }
+        // Any add, edit, delete or heart changes these items, so the
+        // widget file is rewritten. `initial: true` also writes it at launch.
+        .onChange(of: WidgetDataService.items(from: entries), initial: true) { _, items in
+            WidgetDataService.save(items)
         }
     }
 
