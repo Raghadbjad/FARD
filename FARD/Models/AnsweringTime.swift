@@ -51,7 +51,7 @@ enum AnsweringSettings {
 
     /// The times that are switched on.
     static var activeTimes: Set<AnsweringTime> {
-        Set(AnsweringTime.allCases.filter(isOn))
+        Set(AnsweringTime.allCases.filter { isOn($0) })
     }
 
     /// The last place we got from the phone, or nil if we never asked.

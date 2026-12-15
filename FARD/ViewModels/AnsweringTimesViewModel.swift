@@ -5,6 +5,8 @@
 
 import Foundation
 import Observation
+// Needed for the location's `coordinate`, `latitude` and `longitude`.
+import CoreLocation
 
 /// The logic behind the "answering times" switches on the Reminders screen.
 @Observable
