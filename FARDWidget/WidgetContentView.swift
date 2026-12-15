@@ -98,7 +98,7 @@ struct WidgetItemView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 Text(item.isSunnah ? "widget.sunnah" : "widget.dua")
-                if item.isFavorite {
+                if item.isFavorite && !item.isSunnah {
                     Image(systemName: "heart.fill")
                         .accessibilityHidden(true)
                 }

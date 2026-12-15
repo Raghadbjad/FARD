@@ -60,10 +60,14 @@ struct LibraryList<Header: View>: View {
         Button("action.delete", role: .destructive) { onDelete(dua) }
     }
 
+    /// Favorites are for duas only; sunnahs have no favorite button.
+    @ViewBuilder
     private func favoriteButton(for dua: Dua) -> some View {
-        Button(dua.isFavorite ? "action.unfavorite" : "action.favorite") {
-            // SwiftData notices this change and saves it automatically.
-            dua.isFavorite.toggle()
+        if dua.kind == .dua {
+            Button(dua.isFavorite ? "action.unfavorite" : "action.favorite") {
+                // SwiftData notices this change and saves it automatically.
+                dua.isFavorite.toggle()
+            }
         }
     }
 }
