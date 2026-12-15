@@ -1262,13 +1262,13 @@
       }
     },
     "people.title": {
-      "comment": "Home and sheet title: people the user prays for",
+      "comment": "Home and sheet title: people the user prays for («in my duas»)",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "دعيت لهم"
+            "value": "في دعائي"
           }
         }
       }
@@ -1333,18 +1333,6 @@
         }
       }
     },
-    "people.answered": {
-      "comment": "Section of people whose dua was answered",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استُجيب الدعاء 🤍"
-          }
-        }
-      }
-    },
     "people.lastPrayed %@": {
       "comment": "Last time the user prayed for this person, relative",
       "extractionState": "manual",
@@ -1353,18 +1341,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "آخر دعاء %@"
-          }
-        }
-      }
-    },
-    "people.answeredOn %@": {
-      "comment": "When the dua was marked answered, relative",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استُجيب %@"
           }
         }
       }
@@ -1401,30 +1377,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "عدد الدعوات: %lld"
-          }
-        }
-      }
-    },
-    "people.markAnswered": {
-      "comment": "Menu: mark the dua as answered",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استُجيب الدعاء"
-          }
-        }
-      }
-    },
-    "people.restore": {
-      "comment": "Menu: move back to the praying list",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إرجاع إلى قائمة الدعاء"
           }
         }
       }

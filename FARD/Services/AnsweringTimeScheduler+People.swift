@@ -9,10 +9,9 @@ import SwiftData
 extension AnsweringTimeScheduler {
     /// For each answering time, the notification texts: the picked duas
     /// first, then "Pray for <name>" for each picked person.
-    /// People whose dua was answered are not reminded any more.
     static func textsByTime(duas: [Dua], people: [Person]) -> [AnsweringTime: [String]] {
         var result = duaTextsByTime(duas)
-        for person in people where !person.isAnswered {
+        for person in people {
             for time in person.answeringTimes {
                 result[time, default: []].append(reminderText(for: person))
             }

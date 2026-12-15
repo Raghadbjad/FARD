@@ -8,7 +8,7 @@ import Foundation
 import SwiftData
 @testable import FARD
 
-/// Checks the "people I pray for" list: saving, sorting and reminders.
+/// Checks the "in my duas" list: saving, sorting and reminders.
 @MainActor
 struct PeopleTests {
 
@@ -44,30 +44,27 @@ struct PeopleTests {
         #expect(person.lastPrayedAt == date)
     }
 
-    @Test func longestWaitComesFirstAndAnsweredApart() {
+    @Test func longestWaitComesFirst() {
         let never = Person(name: "never")
         let old = Person(name: "old")
         old.markPrayed(at: Date(timeIntervalSince1970: 100))
         let recent = Person(name: "recent")
         recent.markPrayed(at: Date(timeIntervalSince1970: 900))
-        let done = Person(name: "done")
-        done.answeredAt = .now
 
-        let praying = PeopleViewModel.praying([recent, done, old, never])
-        #expect(praying.map(\.name) == ["never", "old", "recent"])
-        #expect(PeopleViewModel.answered([recent, done]).map(\.name) == ["done"])
+        let sorted = PeopleViewModel.sorted([recent, old, never])
+        #expect(sorted.map(\.name) == ["never", "old", "recent"])
     }
 
-    @Test func remindersIncludePeopleButNotAnswered() {
+    @Test func remindersIncludePickedPeople() {
         let mother = Person(name: "أمي", intention: "الشفاء")
         mother.answeringTimes = [.adhan]
         let friend = Person(name: "صديقتي")
-        friend.answeringTimes = [.adhan]
-        friend.answeredAt = .now
+        friend.answeringTimes = [.fridayHour]
 
         let texts = AnsweringTimeScheduler.textsByTime(duas: [], people: [mother, friend])
         #expect(texts[.adhan]?.count == 1)
         #expect(texts[.adhan]?.first?.contains("أمي") == true)
+        #expect(texts[.fridayHour] == ["ادعُ لـ صديقتي"])
         #expect(texts[.lastThird] == nil)
     }
 }

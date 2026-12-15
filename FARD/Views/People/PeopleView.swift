@@ -6,8 +6,7 @@
 import SwiftUI
 import SwiftData
 
-/// The full "people I pray for" list: those still prayed for, then the
-/// answered ones. Tap a person to edit; press and hold for more.
+/// The full "in my duas" list. Tap a person to edit; press and hold to delete.
 struct PeopleView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Person.createdAt) private var people: [Person]
@@ -18,8 +17,6 @@ struct PeopleView: View {
     @State private var personToDelete: Person?
 
     var body: some View {
-        let answered = PeopleViewModel.answered(people)
-
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
@@ -29,16 +26,7 @@ struct PeopleView: View {
 
                     if people.isEmpty { emptyText }
 
-                    ForEach(PeopleViewModel.praying(people)) { row(for: $0) }
-
-                    if !answered.isEmpty {
-                        Text("people.answered")
-                            .font(.headline)
-                            .foregroundStyle(AppColors.primaryText)
-                            .accessibilityAddTraits(.isHeader)
-                            .padding(.top, 12)
-                        ForEach(answered) { row(for: $0) }
-                    }
+                    ForEach(PeopleViewModel.sorted(people)) { row(for: $0) }
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 12)
@@ -78,11 +66,6 @@ struct PeopleView: View {
             .onTapGesture { personToEdit = person }
             .contextMenu {
                 Button("action.edit", systemImage: "pencil") { personToEdit = person }
-                if person.isAnswered {
-                    Button("people.restore", systemImage: "arrow.uturn.backward") { setAnswered(person, false) }
-                } else {
-                    Button("people.markAnswered", systemImage: "heart") { setAnswered(person, true) }
-                }
                 Button("action.delete", systemImage: "trash", role: .destructive) { personToDelete = person }
             }
     }
@@ -98,19 +81,10 @@ struct PeopleView: View {
         Binding(get: { personToDelete != nil }, set: { if !$0 { personToDelete = nil } })
     }
 
-    /// Answered people stop getting reminders, so the schedule is rebuilt.
-    private func setAnswered(_ person: Person, _ isAnswered: Bool) {
-        withAnimation { person.answeredAt = isAnswered ? .now : nil }
-        save()
-    }
-
+    /// Deleting also removes the person's reminders, so the schedule is rebuilt.
     private func delete(_ person: Person) {
         modelContext.delete(person)
         personToDelete = nil
-        save()
-    }
-
-    private func save() {
         try? modelContext.save()
         Task { await AnsweringTimeScheduler.rescheduleAll(in: modelContext) }
     }

@@ -17,8 +17,6 @@ final class Person {
     /// The last time the user tapped "I prayed for them". Nil means never.
     var lastPrayedAt: Date?
     var prayedCount: Int = 0
-    /// Set when the user marks the dua as answered; nil while still praying.
-    var answeredAt: Date?
     /// Answering times that remind the user of this person (raw values).
     var answeringTimeValues: [String] = []
 
@@ -27,8 +25,6 @@ final class Person {
         self.intention = intention
         self.createdAt = createdAt
     }
-
-    var isAnswered: Bool { answeredAt != nil }
 
     /// The answering times as a set, saved in a fixed order.
     var answeringTimes: Set<AnsweringTime> {

@@ -29,7 +29,7 @@ struct PersonRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            if !person.isAnswered { prayedButton }
+            prayedButton
         }
         .padding(16)
         .background(AppColors.card, in: RoundedRectangle(cornerRadius: 16))
@@ -40,9 +40,7 @@ struct PersonRow: View {
 
     @ViewBuilder
     private var status: some View {
-        if let answeredAt = person.answeredAt {
-            Text("people.answeredOn \(answeredAt, format: .relative(presentation: .named))")
-        } else if let lastPrayedAt = person.lastPrayedAt {
+        if let lastPrayedAt = person.lastPrayedAt {
             Text("people.lastPrayed \(lastPrayedAt, format: .relative(presentation: .named))")
         } else {
             Text("people.neverPrayed")

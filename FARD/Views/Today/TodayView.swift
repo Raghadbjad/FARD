@@ -48,7 +48,7 @@ struct TodayView: View {
                     NextReminderCard(dua: next.dua, date: next.date)
                 }
 
-                PeopleHomeSection(people: PeopleViewModel.praying(people)) { isPeopleShown = true }
+                PeopleHomeSection(people: PeopleViewModel.sorted(people)) { isPeopleShown = true }
 
                 if !collections.isEmpty { collectionsSection }
 
