@@ -8,7 +8,7 @@ import Foundation
 import SwiftData
 @testable import FARD
 
-/// Checks the "in my duas" list: saving, sorting and reminders.
+/// Checks the "in my duas" list: saving and reminders.
 @MainActor
 struct PeopleTests {
 
@@ -33,26 +33,6 @@ struct PeopleTests {
         #expect(person.intention == "الشفاء")
         #expect(person.answeringTimes == [.lastThird])
         #expect(try context.fetch(FetchDescriptor<Person>()).count == 1)
-    }
-
-    @Test func markPrayedCountsAndSetsDate() {
-        let person = Person(name: "أبي")
-        let date = Date(timeIntervalSince1970: 1_000)
-        person.markPrayed(at: date)
-        person.markPrayed(at: date)
-        #expect(person.prayedCount == 2)
-        #expect(person.lastPrayedAt == date)
-    }
-
-    @Test func longestWaitComesFirst() {
-        let never = Person(name: "never")
-        let old = Person(name: "old")
-        old.markPrayed(at: Date(timeIntervalSince1970: 100))
-        let recent = Person(name: "recent")
-        recent.markPrayed(at: Date(timeIntervalSince1970: 900))
-
-        let sorted = PeopleViewModel.sorted([recent, old, never])
-        #expect(sorted.map(\.name) == ["never", "old", "recent"])
     }
 
     @Test func remindersIncludePickedPeople() {

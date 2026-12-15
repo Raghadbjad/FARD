@@ -4,9 +4,8 @@ All notable changes to FARD, one section per version.
 
 ## v0.10 · In my duas
 - «في دعائي»: a list of people the user prays for, each with a name and an optional intention (e.g. healing)
-- A check button to tap after praying: it counts the duas and shows when the user last prayed for them; whoever waited longest comes first
 - Each person can have answering times; at that time a notification says "Pray for <name>" (with the intention)
-- Home shows the three people who waited longest, or a button to add the first name
+- Home shows the first three names, or a button to add the first name
 - Tapping anywhere on Today's dua or sunnah card opens it
 
 ## v0.9 · Answering times

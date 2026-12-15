@@ -13,7 +13,7 @@ struct TodayView: View {
     /// Duas and sunnahs together; each card picks from its own kind.
     @Query private var entries: [Dua]
     @Query(sort: \DuaCollection.createdAt) private var collections: [DuaCollection]
-    @Query private var people: [Person]
+    @Query(sort: \Person.createdAt) private var people: [Person]
 
     /// Opens the library filtered to one collection (or to all of them).
     let onOpenCollection: (DuaCollection) -> Void
@@ -48,7 +48,7 @@ struct TodayView: View {
                     NextReminderCard(dua: next.dua, date: next.date)
                 }
 
-                PeopleHomeSection(people: PeopleViewModel.sorted(people)) { isPeopleShown = true }
+                PeopleHomeSection(people: people) { isPeopleShown = true }
 
                 if !collections.isEmpty { collectionsSection }
 

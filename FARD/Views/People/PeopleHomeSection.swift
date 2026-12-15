@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// "In my duas" on Home: the three who waited longest,
+/// "In my duas" on Home: the first three names,
 /// or a button to add the first name.
 struct PeopleHomeSection: View {
-    /// Already sorted (longest wait first).
+    /// Oldest first, as they were added.
     let people: [Person]
     let onShowAll: () -> Void
 

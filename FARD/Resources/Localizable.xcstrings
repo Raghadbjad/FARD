@@ -1280,7 +1280,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "من وعدته بدعوة، ومن تحب أن تدعو له. اضغط ✓ كلما دعوت له."
+            "value": "من وعدته بدعوة، ومن تحب أن تدعو له."
           }
         }
       }
@@ -1329,54 +1329,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "إضافة اسم"
-          }
-        }
-      }
-    },
-    "people.lastPrayed %@": {
-      "comment": "Last time the user prayed for this person, relative",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آخر دعاء %@"
-          }
-        }
-      }
-    },
-    "people.neverPrayed": {
-      "comment": "The user has not prayed for this person yet",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم تدعُ له بعد"
-          }
-        }
-      }
-    },
-    "people.prayedButton": {
-      "comment": "Accessibility label of the check button",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دعوت له"
-          }
-        }
-      }
-    },
-    "people.prayedCount %lld": {
-      "comment": "How many times the user prayed for this person",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عدد الدعوات: %lld"
           }
         }
       }

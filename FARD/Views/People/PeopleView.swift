@@ -26,7 +26,7 @@ struct PeopleView: View {
 
                     if people.isEmpty { emptyText }
 
-                    ForEach(PeopleViewModel.sorted(people)) { row(for: $0) }
+                    ForEach(people) { row(for: $0) }
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 12)

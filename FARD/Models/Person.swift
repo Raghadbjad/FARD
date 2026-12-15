@@ -14,9 +14,6 @@ final class Person {
     /// A short reason, e.g. "healing" or "success in the exam". Can be empty.
     var intention: String = ""
     var createdAt: Date = Date.now
-    /// The last time the user tapped "I prayed for them". Nil means never.
-    var lastPrayedAt: Date?
-    var prayedCount: Int = 0
     /// Answering times that remind the user of this person (raw values).
     var answeringTimeValues: [String] = []
 
@@ -30,11 +27,5 @@ final class Person {
     var answeringTimes: Set<AnsweringTime> {
         get { Set(answeringTimeValues.compactMap(AnsweringTime.init(rawValue:))) }
         set { answeringTimeValues = AnsweringTime.allCases.filter { newValue.contains($0) }.map(\.rawValue) }
-    }
-
-    /// Called when the user taps "I prayed for them".
-    func markPrayed(at date: Date = .now) {
-        lastPrayedAt = date
-        prayedCount += 1
     }
 }
