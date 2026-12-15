@@ -7,6 +7,7 @@ import Foundation
 // Needed for `coordinate` (latitude and longitude) of a location.
 import CoreLocation
 import Observation
+import SwiftData
 
 /// Gets the phone's place for the answering times, and tells when each comes next.
 @Observable
@@ -39,13 +40,15 @@ final class AnsweringTimesViewModel {
 
     /// Called when the app opens: update the place (only if already allowed,
     /// so no question pops up) and schedule the next days again.
-    static func refresh(duas: [Dua]) async {
+    static func refresh(in context: ModelContext) async {
+        let duas = (try? context.fetch(FetchDescriptor<Dua>())) ?? []
+        let people = (try? context.fetch(FetchDescriptor<Person>())) ?? []
         let isAnythingOn = AnsweringSettings.isLastThirdAlertOn
-            || !AnsweringTimeScheduler.duaTextsByTime(duas).isEmpty
+            || !AnsweringTimeScheduler.textsByTime(duas: duas, people: people).isEmpty
         guard isAnythingOn else { return }
         if LocationService.isAllowed, let location = await LocationService().currentLocation() {
             AnsweringSettings.location = (location.coordinate.latitude, location.coordinate.longitude)
         }
-        await AnsweringTimeScheduler.reschedule(duas: duas)
+        await AnsweringTimeScheduler.reschedule(duas: duas, people: people)
     }
 }

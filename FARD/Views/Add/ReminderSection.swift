@@ -24,7 +24,7 @@ struct ReminderSection: View {
 
             // Answering times are for duas only.
             if viewModel.kind == .dua {
-                AnsweringTimesPicker(viewModel: viewModel)
+                AnsweringTimesPicker(selection: $viewModel.answeringTimes)
                 Divider().overlay(AppColors.border)
             }
 

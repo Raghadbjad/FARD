@@ -14,6 +14,7 @@ struct MainTabView: View {
     /// The library's search and filter live here, so Home can open
     /// the library already filtered to a collection.
     @State private var libraryViewModel = LibraryViewModel()
+    @Environment(\.modelContext) private var modelContext
 
     /// Every saved dua and sunnah, only to keep the widget up to date.
     @Query(sort: \Dua.createdAt, order: .reverse) private var entries: [Dua]
@@ -38,7 +39,7 @@ struct MainTabView: View {
         // Prayer times change daily, so the answering-time reminders are
         // scheduled a few days ahead and topped up each time the app opens.
         .task {
-            await AnsweringTimesViewModel.refresh(duas: entries)
+            await AnsweringTimesViewModel.refresh(in: modelContext)
         }
     }
 

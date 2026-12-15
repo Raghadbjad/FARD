@@ -7,9 +7,9 @@ import SwiftUI
 import UIKit
 
 /// A switch for each answering time, inside the reminder card.
-/// This dua itself is sent at the times that are on.
+/// Used for a dua (its text is sent at these times) and for a person.
 struct AnsweringTimesPicker: View {
-    @Bindable var viewModel: DuaEditorViewModel
+    @Binding var selection: Set<AnsweringTime>
     @State private var location = AnsweringTimesViewModel()
     @Environment(\.openURL) private var openURL
 
@@ -30,13 +30,13 @@ struct AnsweringTimesPicker: View {
 
     private func binding(for time: AnsweringTime) -> Binding<Bool> {
         Binding(
-            get: { viewModel.answeringTimes.contains(time) },
+            get: { selection.contains(time) },
             set: { isOn in
                 if isOn {
-                    viewModel.answeringTimes.insert(time)
+                    selection.insert(time)
                     turnedOn(time)
                 } else {
-                    viewModel.answeringTimes.remove(time)
+                    selection.remove(time)
                 }
             }
         )
@@ -47,7 +47,7 @@ struct AnsweringTimesPicker: View {
     private func turnedOn(_ time: AnsweringTime) {
         Task {
             guard await location.updateLocation() else {
-                viewModel.answeringTimes.remove(time)
+                selection.remove(time)
                 return
             }
             _ = await NotificationService.requestPermissionIfNeeded()

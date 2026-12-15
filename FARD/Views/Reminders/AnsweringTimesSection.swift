@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 /// "Answering times" on the Reminders screen: which times are in use
 /// and when each comes next. The times are picked for each dua in its
@@ -11,11 +12,14 @@ import SwiftUI
 struct AnsweringTimesSection: View {
     /// All saved entries, to see which answering times are used.
     let duas: [Dua]
+    /// People picked for answering times use them too.
+    @Query private var people: [Person]
+    @Environment(\.modelContext) private var modelContext
     @State private var viewModel = AnsweringTimesViewModel()
     @State private var isStartAlertOn = AnsweringSettings.isLastThirdAlertOn
 
     private var usedTimes: [AnsweringTime] {
-        let used = AnsweringTimeScheduler.duaTextsByTime(duas).keys
+        let used = AnsweringTimeScheduler.textsByTime(duas: duas, people: people).keys
         return AnsweringTime.allCases.filter { used.contains($0) }
     }
 
@@ -90,7 +94,7 @@ struct AnsweringTimesSection: View {
             _ = await NotificationService.requestPermissionIfNeeded()
         }
         AnsweringSettings.isLastThirdAlertOn = isOn
-        await AnsweringTimeScheduler.reschedule(duas: duas)
+        await AnsweringTimeScheduler.rescheduleAll(in: modelContext)
     }
 
     /// When the time comes next (the adhan one comes 5 times a day).
