@@ -31,6 +31,6 @@ struct FARDApp: App {
         }
         // Creates (or opens) the on-device database for saved duas.
         // Every view inside the app can now read and save duas.
-        .modelContainer(for: [Dua.self, DuaCollection.self])
+        .modelContainer(for: [Dua.self, DuaCollection.self, Person.self])
     }
 }

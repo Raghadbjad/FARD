@@ -13,6 +13,7 @@ struct TodayView: View {
     /// Duas and sunnahs together; each card picks from its own kind.
     @Query private var entries: [Dua]
     @Query(sort: \DuaCollection.createdAt) private var collections: [DuaCollection]
+    @Query private var people: [Person]
 
     /// Opens the library filtered to one collection (or to all of them).
     let onOpenCollection: (DuaCollection) -> Void
@@ -20,6 +21,7 @@ struct TodayView: View {
 
     @State private var isAddSheetShown = false
     @State private var entryToOpen: Dua?
+    @State private var isPeopleShown = false
 
     var body: some View {
         // Read "now" once per redraw; the picks only change when the day does.
@@ -46,6 +48,8 @@ struct TodayView: View {
                     NextReminderCard(dua: next.dua, date: next.date)
                 }
 
+                PeopleHomeSection(people: PeopleViewModel.praying(people)) { isPeopleShown = true }
+
                 if !collections.isEmpty { collectionsSection }
 
                 addButton
@@ -59,6 +63,9 @@ struct TodayView: View {
         }
         .fullScreenCover(item: $entryToOpen) { entry in
             ReadView(entry: entry) { entryToOpen = nil }
+        }
+        .sheet(isPresented: $isPeopleShown) {
+            PeopleView { isPeopleShown = false }
         }
     }
 
@@ -129,7 +136,7 @@ struct TodayView: View {
 
 #Preview {
     TodayView(onOpenCollection: { _ in }, onShowAllCollections: {})
-        .modelContainer(for: [Dua.self, DuaCollection.self], inMemory: true)
+        .modelContainer(for: [Dua.self, DuaCollection.self, Person.self], inMemory: true)
         .background(AppColors.background)
         .environment(\.layoutDirection, .rightToLeft)
         .preferredColorScheme(.dark)

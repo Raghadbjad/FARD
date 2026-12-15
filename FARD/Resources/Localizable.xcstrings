@@ -1260,6 +1260,294 @@
           }
         }
       }
+    },
+    "people.title": {
+      "comment": "Home and sheet title: people the user prays for",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعيت لهم"
+          }
+        }
+      }
+    },
+    "people.subtitle": {
+      "comment": "Under the people list title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من وعدته بدعوة، ومن تحب أن تدعو له. اضغط ✓ كلما دعوت له."
+          }
+        }
+      }
+    },
+    "people.empty": {
+      "comment": "People list is empty",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف اسم من تريد أن تدعو له بالضغط على +، ويذكّرك به فَرْد في أوقات الإجابة."
+          }
+        }
+      }
+    },
+    "people.homeEmpty": {
+      "comment": "Home button when no people are saved",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف من تريد أن تدعو له"
+          }
+        }
+      }
+    },
+    "people.showAll": {
+      "comment": "Home: open the full people list",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكل"
+          }
+        }
+      }
+    },
+    "people.add": {
+      "comment": "Accessibility label of the + button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة اسم"
+          }
+        }
+      }
+    },
+    "people.answered": {
+      "comment": "Section of people whose dua was answered",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استُجيب الدعاء 🤍"
+          }
+        }
+      }
+    },
+    "people.lastPrayed %@": {
+      "comment": "Last time the user prayed for this person, relative",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر دعاء %@"
+          }
+        }
+      }
+    },
+    "people.answeredOn %@": {
+      "comment": "When the dua was marked answered, relative",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استُجيب %@"
+          }
+        }
+      }
+    },
+    "people.neverPrayed": {
+      "comment": "The user has not prayed for this person yet",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تدعُ له بعد"
+          }
+        }
+      }
+    },
+    "people.prayedButton": {
+      "comment": "Accessibility label of the check button",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعوت له"
+          }
+        }
+      }
+    },
+    "people.prayedCount %lld": {
+      "comment": "How many times the user prayed for this person",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد الدعوات: %lld"
+          }
+        }
+      }
+    },
+    "people.markAnswered": {
+      "comment": "Menu: mark the dua as answered",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استُجيب الدعاء"
+          }
+        }
+      }
+    },
+    "people.restore": {
+      "comment": "Menu: move back to the praying list",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرجاع إلى قائمة الدعاء"
+          }
+        }
+      }
+    },
+    "people.newTitle": {
+      "comment": "Editor title when adding",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم جديد"
+          }
+        }
+      }
+    },
+    "people.editTitle": {
+      "comment": "Editor title when editing",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل الاسم"
+          }
+        }
+      }
+    },
+    "people.name": {
+      "comment": "Field label",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم"
+          }
+        }
+      }
+    },
+    "people.namePlaceholder": {
+      "comment": "Name field example",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثلًا: أمي"
+          }
+        }
+      }
+    },
+    "people.intention": {
+      "comment": "Field label",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النية (اختياري)"
+          }
+        }
+      }
+    },
+    "people.intentionPlaceholder": {
+      "comment": "Intention field example",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثلًا: الشفاء"
+          }
+        }
+      }
+    },
+    "people.reminderTitle": {
+      "comment": "Editor reminder card title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني بالدعاء له"
+          }
+        }
+      }
+    },
+    "people.reminderBody %@": {
+      "comment": "Notification body: pray for <name>",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادعُ لـ %@"
+          }
+        }
+      }
+    },
+    "people.reminderBodyWithIntention %@ %@": {
+      "comment": "Notification body: pray for <name> (<intention>)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادعُ لـ %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "people.deleteTitle": {
+      "comment": "Delete confirmation title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذا الاسم؟"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

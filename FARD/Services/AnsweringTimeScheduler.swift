@@ -53,13 +53,14 @@ enum AnsweringTimeScheduler {
     /// Replaces all answering-time notifications.
     /// At each moment, every dua the user picked for that time gets its own
     /// notification with its text, exactly as saved. Nothing is random.
-    static func reschedule(duas: [Dua], now: Date = .now) async {
+    /// People picked for that time get a "Pray for <name>" notification.
+    static func reschedule(duas: [Dua], people: [Person], now: Date = .now) async {
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests()
         let oldIDs = pending.map(\.identifier).filter { $0.hasPrefix(idPrefix) }
         center.removePendingNotificationRequests(withIdentifiers: oldIDs)
 
-        let textsByTime = duaTextsByTime(duas)
+        let textsByTime = textsByTime(duas: duas, people: people)
         let isStartAlertOn = AnsweringSettings.isLastThirdAlertOn
         guard let location = AnsweringSettings.location, !textsByTime.isEmpty || isStartAlertOn else { return }
 
