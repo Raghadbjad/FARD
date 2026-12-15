@@ -18,8 +18,11 @@ struct TodayCard: View {
             HStack {
                 label
                 Spacer()
-                FavoriteButton(entry: entry)
-                    .padding(.vertical, -12)
+                // Favorites are for duas only.
+                if isDua {
+                    FavoriteButton(entry: entry)
+                        .padding(.vertical, -12)
+                }
             }
 
             Text(entry.text)
