@@ -4,6 +4,8 @@
 //
 
 import SwiftUI
+// Needed for `persistentModelID` when Home opens a collection in the library.
+import SwiftData
 
 /// The root screen: shows the selected section with the tab bar under it.
 struct MainTabView: View {
