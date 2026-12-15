@@ -15,7 +15,12 @@ enum TodayViewModel {
         guard !duas.isEmpty else { return nil }
 
         // A fixed order, so the pick does not depend on how the list was sorted.
-        let ordered = duas.sorted { $0.createdAt < $1.createdAt }
+        // Two duas saved at the same moment are ordered by their text.
+        let ordered = duas.sorted { first, second in
+            first.createdAt == second.createdAt
+                ? first.text < second.text
+                : first.createdAt < second.createdAt
+        }
         let index = Int(dayHash(dayNumber(of: date, calendar: calendar)) % UInt64(ordered.count))
         return ordered[index]
     }
