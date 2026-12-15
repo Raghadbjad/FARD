@@ -2,6 +2,12 @@
 
 All notable changes to FARD, one section per version.
 
+## v0.7 · Sunnahs
+- Sunnahs tab: the user writes the sunnahs they want to revive with the same writing screen (type, paste or from an image), with no source field
+- A sunnah can have a reminder like a dua; the Reminders screen shows both, with a small "sunnah" label
+- One of the user's sunnahs, picked at random once a day, at the top of the Sunnahs tab
+- Library and Today's daily dua show duas only; existing duas are kept as duas
+
 ## v0.6 · Collections
 - The user can group duas in collections they name ("duas for my family", "provision"…); one dua can be in several
 - Suggested names create a collection in one tap; "New collection" takes any name
