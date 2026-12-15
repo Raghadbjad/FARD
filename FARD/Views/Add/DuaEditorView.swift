@@ -41,10 +41,6 @@ struct DuaEditorView: View {
                         CollectionPicker(viewModel: viewModel)
                     }
                     ReminderSection(viewModel: viewModel)
-                    // Answering times are for duas only.
-                    if viewModel.kind == .dua {
-                        AnsweringTimesPicker(viewModel: viewModel)
-                    }
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 12)

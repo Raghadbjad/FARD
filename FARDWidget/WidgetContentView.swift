@@ -34,9 +34,9 @@ struct WidgetContentView: View {
         let hourStep = Calendar.current.component(.hour, from: entry.date) / 2
         let showSunnah = hourStep % 2 == 1 || entry.duas.isEmpty
         if showSunnah, let sunnah = entry.sunnahs.first {
-            WidgetItemView(item: sunnah, textSize: 16, lineLimit: 5)
+            WidgetItemView(item: sunnah, textSize: 14, lineLimit: 5)
         } else if let dua = entry.duas.first {
-            WidgetItemView(item: dua, textSize: 16, lineLimit: 5)
+            WidgetItemView(item: dua, textSize: 14, lineLimit: 5)
         }
     }
 
@@ -44,7 +44,7 @@ struct WidgetContentView: View {
     private var mediumView: some View {
         HStack(alignment: .top, spacing: 14) {
             if let dua = entry.duas.first {
-                WidgetItemView(item: dua, textSize: 17, lineLimit: 5)
+                WidgetItemView(item: dua, textSize: 14, lineLimit: 4)
             }
             if !entry.duas.isEmpty && !entry.sunnahs.isEmpty {
                 Rectangle()
@@ -52,7 +52,7 @@ struct WidgetContentView: View {
                     .frame(width: 1)
             }
             if let sunnah = entry.sunnahs.first {
-                WidgetItemView(item: sunnah, textSize: 17, lineLimit: 5)
+                WidgetItemView(item: sunnah, textSize: 14, lineLimit: 4)
             }
         }
     }
@@ -61,7 +61,7 @@ struct WidgetContentView: View {
     private var largeView: some View {
         VStack(alignment: .leading, spacing: 10) {
             ForEach(entry.duas, id: \.self) { dua in
-                WidgetItemView(item: dua, textSize: 16, lineLimit: 2)
+                WidgetItemView(item: dua, textSize: 13, lineLimit: 2)
             }
             if !entry.duas.isEmpty && !entry.sunnahs.isEmpty {
                 Rectangle()
@@ -69,7 +69,7 @@ struct WidgetContentView: View {
                     .frame(height: 1)
             }
             ForEach(entry.sunnahs, id: \.self) { sunnah in
-                WidgetItemView(item: sunnah, textSize: 16, lineLimit: 2)
+                WidgetItemView(item: sunnah, textSize: 13, lineLimit: 2)
             }
             Spacer(minLength: 0)
         }
@@ -110,7 +110,7 @@ struct WidgetItemView: View {
                 .font(WidgetColors.dua(size: textSize))
                 .foregroundStyle(WidgetColors.primaryText)
                 .lineLimit(lineLimit)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(0.85)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

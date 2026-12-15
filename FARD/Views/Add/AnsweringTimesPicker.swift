@@ -6,7 +6,7 @@
 import SwiftUI
 import UIKit
 
-/// "Remind me at the answering times": a switch for each time.
+/// A switch for each answering time, inside the reminder card.
 /// This dua itself is sent at the times that are on.
 struct AnsweringTimesPicker: View {
     @Bindable var viewModel: DuaEditorViewModel
@@ -15,9 +15,6 @@ struct AnsweringTimesPicker: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("answering.pickerTitle")
-                .foregroundStyle(AppColors.primaryText)
-
             ForEach(AnsweringTime.allCases) { time in
                 Toggle(isOn: binding(for: time)) {
                     Text(String(localized: time.titleKey))
@@ -29,9 +26,6 @@ struct AnsweringTimesPicker: View {
 
             if location.isLocationDenied { locationNote }
         }
-        .padding(18)
-        .background(AppColors.card, in: RoundedRectangle(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(AppColors.border))
     }
 
     private func binding(for time: AnsweringTime) -> Binding<Bool> {

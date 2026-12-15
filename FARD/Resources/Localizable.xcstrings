@@ -1165,18 +1165,6 @@
         }
       }
     },
-    "answering.pickerTitle": {
-      "comment": "Writing screen: title of the answering-time switches",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ذكّرني به في أوقات الإجابة"
-          }
-        }
-      }
-    },
     "answering.hint": {
       "comment": "Reminders screen when no dua has an answering time",
       "extractionState": "manual",
@@ -1185,6 +1173,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "افتح أي دعاء واختر له وقتًا من أوقات الإجابة، ليصلك هو بالذات في ذلك الوقت."
+          }
+        }
+      }
+    },
+    "reminder.custom": {
+      "comment": "Last reminder choice: pick your own time and days",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت مخصص"
           }
         }
       }
