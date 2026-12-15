@@ -9,7 +9,8 @@ import PhotosUI
 
 /// The writing screen, like composing a tweet: type or paste the dua,
 /// or tap the photo button to read the text from an image.
-/// Also used to edit a saved dua (then the photo button is hidden).
+/// Also used to edit a saved dua (then the photo button is hidden),
+/// and to write sunnahs (same screen, without collections).
 struct DuaEditorView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var viewModel: DuaEditorViewModel
@@ -34,8 +35,11 @@ struct DuaEditorView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
-                    DuaTextBox(text: $viewModel.text, isFocused: $isTextFocused)
-                    CollectionPicker(viewModel: viewModel)
+                    DuaTextBox(text: $viewModel.text, kind: viewModel.kind, isFocused: $isTextFocused)
+                    // Collections are for duas only.
+                    if viewModel.kind == .dua {
+                        CollectionPicker(viewModel: viewModel)
+                    }
                     ReminderSection(viewModel: viewModel)
                 }
                 .padding(.horizontal, 24)
@@ -47,7 +51,7 @@ struct DuaEditorView: View {
             .safeAreaInset(edge: .bottom) {
                 if !viewModel.isEditing { photoButtonBar }
             }
-            .navigationTitle(viewModel.isEditing ? "editor.editTitle" : "editor.newTitle")
+            .navigationTitle(viewModel.isEditing ? viewModel.kind.editTitle : viewModel.kind.newTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(AppColors.background, for: .navigationBar)
             .toolbar { toolbarButtons }

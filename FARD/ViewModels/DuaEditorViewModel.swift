@@ -7,7 +7,7 @@ import Foundation
 import SwiftData
 import Observation
 
-/// The logic behind the writing screen (new dua or edit), including its reminder.
+/// The logic behind the writing screen (new dua or sunnah, or edit), including its reminder.
 ///
 /// `@Observable` lets SwiftUI redraw the screen whenever a value changes.
 @Observable
@@ -23,22 +23,31 @@ final class DuaEditorViewModel {
     /// The collections this dua will be saved in.
     private(set) var selectedCollections: [DuaCollection]
 
+    /// Whether we are writing a dua or a sunnah.
+    let kind: EntryKind
+
     /// The dua being edited, or nil when adding a new one.
     private let existingDua: Dua?
 
-    /// Start the editor for a brand new dua (reminder off until the user turns it on).
-    convenience init() {
-        self.init(text: "", reminder: nil, collections: [], existingDua: nil)
+    /// Start the editor for a brand new dua or sunnah
+    /// (reminder off until the user turns it on).
+    convenience init(kind: EntryKind = .dua) {
+        self.init(text: "", kind: kind, reminder: nil, collections: [], existingDua: nil)
     }
 
-    /// Start the editor for a dua that is already saved.
+    /// Start the editor for a dua or sunnah that is already saved.
     convenience init(editing dua: Dua) {
-        self.init(text: dua.text, reminder: dua.reminder, collections: dua.collections, existingDua: dua)
+        self.init(
+            text: dua.text, kind: dua.kind, reminder: dua.reminder,
+            collections: dua.collections, existingDua: dua
+        )
     }
 
-    private init(text: String, reminder: DuaReminder?, collections: [DuaCollection], existingDua: Dua?) {
+    private init(text: String, kind: EntryKind, reminder: DuaReminder?,
+                 collections: [DuaCollection], existingDua: Dua?) {
         let startingReminder = reminder ?? .standard
         self.text = text
+        self.kind = kind
         self.selectedCollections = collections
         self.existingDua = existingDua
         self.isReminderOn = reminder?.isOn ?? false
@@ -89,7 +98,7 @@ final class DuaEditorViewModel {
     func save(in context: ModelContext) -> Dua? {
         guard canSave else { return nil }
 
-        let dua = existingDua ?? Dua(text: textToSave)
+        let dua = existingDua ?? Dua(text: textToSave, kind: kind)
         dua.text = textToSave
         if existingDua == nil { context.insert(dua) }
         dua.collections = selectedCollections

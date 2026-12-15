@@ -6,7 +6,7 @@
 import SwiftUI
 import UIKit
 
-/// "Remind me of this dua": a switch, the time wheel and the days.
+/// "Remind me of this dua" (or sunnah): a switch, the time wheel and the days.
 /// Asks for notification permission the first time the switch is turned on.
 struct ReminderSection: View {
     @Bindable var viewModel: DuaEditorViewModel
@@ -15,7 +15,7 @@ struct ReminderSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Toggle("reminder.toggle", isOn: $viewModel.isReminderOn)
+            Toggle(viewModel.kind.reminderToggle, isOn: $viewModel.isReminderOn)
                 .tint(AppColors.accent)
                 .foregroundStyle(AppColors.primaryText)
                 .onChange(of: viewModel.isReminderOn) { _, isOn in
