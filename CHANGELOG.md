@@ -2,6 +2,12 @@
 
 All notable changes to FARD, one section per version.
 
+## v0.9 · Answering times
+- Reminders screen: switches for the last third of the night, between the adhan and the iqama (at each adhan), and the last hour of Friday
+- Each reminder shows one of the user's own duas, picked at random
+- Prayer times are calculated on the device from the phone's location (asked only when a switch is turned on); the method follows the phone's region (Kuwait, Umm al-Qura, or Muslim World League)
+- Reminders are scheduled a few days ahead and topped up each time the app opens
+
 ## v0.8 · Widget
 - Home Screen widget with random duas and sunnahs from the user's own library, refreshed every 2 hours
 - Small: one text (switches between a dua and a sunnah); medium: a dua and a sunnah side by side; large: up to 3 duas and 2 sunnahs
