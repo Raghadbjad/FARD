@@ -896,7 +896,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سنني"
+            "value": "السنن"
           }
         }
       }
@@ -945,6 +945,162 @@
           "stringUnit": {
             "state": "translated",
             "value": "سنة"
+          }
+        }
+      }
+    },
+    "today.tagline": {
+      "comment": "Small line under the app name on Home",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكانك الخاص"
+          }
+        }
+      }
+    },
+    "today.greeting.morning": {
+      "comment": "Home greeting before noon",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صباح الخير"
+          }
+        }
+      }
+    },
+    "today.greeting.evening": {
+      "comment": "Home greeting from noon",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساء الخير"
+          }
+        }
+      }
+    },
+    "today.subtitle": {
+      "comment": "Line under the Home greeting",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شيءٌ حفظته، عاد إليك اليوم"
+          }
+        }
+      }
+    },
+    "today.dailyDuaLabel": {
+      "comment": "Small label on the Home dua card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعاء اليوم"
+          }
+        }
+      }
+    },
+    "today.dailySunnahLabel": {
+      "comment": "Small label on the Home sunnah card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة اليوم"
+          }
+        }
+      }
+    },
+    "today.fromCollection %@": {
+      "comment": "Card detail: the collection the dua is in",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من «%@»"
+          }
+        }
+      }
+    },
+    "today.addedAgo %@": {
+      "comment": "Card detail: when the dua was added, e.g. 'منذ ٣ أسابيع'",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضفته %@"
+          }
+        }
+      }
+    },
+    "today.openDua": {
+      "comment": "Button on the Home dua card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الدعاء"
+          }
+        }
+      }
+    },
+    "today.openSunnah": {
+      "comment": "Button on the Home sunnah card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح السنة"
+          }
+        }
+      }
+    },
+    "today.collections": {
+      "comment": "Home section title above the user's collections",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموعاتك"
+          }
+        }
+      }
+    },
+    "today.allCollections": {
+      "comment": "Link to see all collections in the library",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل المجموعات"
+          }
+        }
+      }
+    },
+    "today.addDua": {
+      "comment": "Big add button at the bottom of Home",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف دعاءً"
           }
         }
       }
