@@ -12,7 +12,9 @@ struct LibraryView: View {
     @Query(sort: \Dua.createdAt, order: .reverse) private var entries: [Dua]
     @Query(sort: \DuaCollection.createdAt) private var collections: [DuaCollection]
 
-    @State private var viewModel = LibraryViewModel()
+    /// Search and filter. Owned by the tab view, so they are kept when
+    /// switching tabs and Home can pick a collection.
+    @Bindable var viewModel: LibraryViewModel
     @State private var isAddSheetShown = false
     @State private var duaToEdit: Dua?
     @State private var duaToDelete: Dua?
@@ -88,7 +90,7 @@ struct LibraryView: View {
 }
 
 #Preview {
-    LibraryView()
+    LibraryView(viewModel: LibraryViewModel())
         .modelContainer(for: Dua.self, inMemory: true)
         .background(AppColors.background)
         .environment(\.layoutDirection, .rightToLeft)

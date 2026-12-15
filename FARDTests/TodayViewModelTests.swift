@@ -56,4 +56,11 @@ struct TodayViewModelTests {
         #expect(next?.dua.text == "early")
         #expect(calendar.component(.hour, from: next?.date ?? .now) == 10)
     }
+
+    @Test func greetingChangesAtNoon() {
+        #expect(TodayViewModel.isMorning(date(day: 14, hour: 6), calendar: calendar))
+        #expect(TodayViewModel.isMorning(date(day: 14, hour: 11), calendar: calendar))
+        #expect(!TodayViewModel.isMorning(date(day: 14, hour: 12), calendar: calendar))
+        #expect(!TodayViewModel.isMorning(date(day: 14, hour: 22), calendar: calendar))
+    }
 }

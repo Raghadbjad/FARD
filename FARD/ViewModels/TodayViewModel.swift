@@ -38,6 +38,11 @@ enum TodayViewModel {
         return best
     }
 
+    /// Morning is before noon; it picks "Good morning" or "Good evening".
+    static func isMorning(_ date: Date, calendar: Calendar = .current) -> Bool {
+        calendar.component(.hour, from: date) < 12
+    }
+
     /// Counts days from a fixed date, so each calendar day has its own number.
     private static func dayNumber(of date: Date, calendar: Calendar) -> Int {
         let start = calendar.startOfDay(for: date)
