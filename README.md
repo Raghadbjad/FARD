@@ -59,6 +59,7 @@ FARD/
 | v0.10 | A list of people the user promised to pray for, with a gentle reminder |
 | Next | Read screen |
 | Next | Share Extension (text and links) |
+| Later | Text from audio and video files (on-device speech to text) |
 | v1.0 | Welcome screen, polish, accessibility, App Store prep |
 
 ## Privacy
