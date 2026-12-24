@@ -2,6 +2,12 @@
 
 All notable changes to FARD, one section per version.
 
+## v1.2 · Adhkar reminders and qibla
+- A daily reminder for the morning adhkar and one for the evening, each with its own time (Reminders screen)
+- Tapping the reminder opens that set directly
+- Qibla: a compass that turns with the phone, opened from the top of Home; it gives a light tap when the phone faces the qibla
+- The direction is calculated on the device from the phone's location, which is not sent anywhere
+
 ## v1.1 · Morning and evening adhkar
 - Two cards on Home, morning (25) and evening (23); the one that fits the time of day is highlighted
 - Each set has its own page: the full list, a check on the finished ones, and a button to start or continue

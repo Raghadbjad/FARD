@@ -58,6 +58,7 @@ FARD/
 | v0.9 | Answering-time reminders per dua, last-third alert, reading screen with a counter, Hijri date |
 | v0.10 | «في دعائي»: people the user prays for, with answering-time reminders |
 | v1.1 | Morning and evening adhkar, each dhikr on its own with a counter |
+| v1.2 | Morning and evening adhkar reminders, qibla compass |
 | Next | Share Extension (text and links) |
 | Later | Text from audio and video files (on-device speech to text) |
 | v1.0 | Welcome screen, polish, accessibility, App Store prep |
