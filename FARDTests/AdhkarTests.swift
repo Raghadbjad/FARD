@@ -29,13 +29,13 @@ struct AdhkarTests {
     }
 
     @Test func fileHasBothSets() {
-        #expect(AdhkarService.adhkar(for: .morning).count == 23)
-        #expect(AdhkarService.adhkar(for: .evening).count == 22)
+        #expect(AdhkarService.adhkar(for: .morning).count == 25)
+        #expect(AdhkarService.adhkar(for: .evening).count == 23)
     }
 
     @Test func eachSurahIsOnItsOwn() {
         for time in AdhkarTime.allCases {
-            let surahs = AdhkarService.adhkar(for: time).filter { $0.title != nil }
+            let surahs = AdhkarService.adhkar(for: time).filter { $0.title?.hasPrefix("سورة") == true }
             #expect(surahs.count == 3)
             #expect(surahs.allSatisfy { $0.count == 3 })
         }

@@ -7,7 +7,7 @@ import Foundation
 
 /// One dhikr, read from `adhkar.json`. The text is shown exactly as written there.
 struct Dhikr: Decodable, Equatable {
-    /// The name of the surah. Nil for the other adhkar.
+    /// The name of the surah or verse. Nil for the other adhkar.
     let title: String?
     let text: String
     /// How many times it is repeated.

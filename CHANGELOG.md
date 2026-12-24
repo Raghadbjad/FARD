@@ -3,7 +3,7 @@
 All notable changes to FARD, one section per version.
 
 ## v1.1 · Morning and evening adhkar
-- Two cards on Home, morning (23) and evening (22); the one that fits the time of day is highlighted
+- Two cards on Home, morning (25) and evening (23); the one that fits the time of day is highlighted
 - Each set has its own page: the full list, a check on the finished ones, and a button to start or continue
 - Each dhikr opens on its own with its source and a counter; when it is complete, the next one opens by itself
 - Al-Ikhlas, Al-Falaq and An-Nas are written in full, each on its own screen
