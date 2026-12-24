@@ -75,6 +75,12 @@ struct DhikrView: View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: 20) {
+                    if let title = dhikr.title {
+                        Text(title)
+                            .font(.headline)
+                            .foregroundStyle(AppColors.accent)
+                            .accessibilityAddTraits(.isHeader)
+                    }
                     Text(dhikr.text)
                         .font(AppFonts.dua(size: fontSize(for: dhikr.text)))
                         .foregroundStyle(AppColors.primaryText)

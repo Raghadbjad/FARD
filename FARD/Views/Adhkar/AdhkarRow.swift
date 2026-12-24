@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// One dhikr in the list: its number (or a check), the first line
-/// of its text, and how many times it is read.
+/// One dhikr in the list: its number (or a check), the surah name
+/// or the first line of its text, and how many times it is read.
 struct AdhkarRow: View {
     let dhikr: Dhikr
     let number: Int
@@ -18,7 +18,7 @@ struct AdhkarRow: View {
             HStack(spacing: 12) {
                 badge
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(dhikr.text)
+                    Text(dhikr.title ?? dhikr.text)
                         .font(AppFonts.dua(size: 19))
                         .foregroundStyle(isDone ? AppColors.mutedText : AppColors.primaryText)
                         .lineLimit(1)

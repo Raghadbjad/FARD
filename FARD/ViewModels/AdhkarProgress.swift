@@ -46,7 +46,10 @@ final class AdhkarProgress {
 
     func count(of index: Int, in time: AdhkarTime) -> Int {
         let saved = counts[time.rawValue] ?? []
-        return saved.indices.contains(index) ? saved[index] : 0
+        // If an update changed the list, the old positions no longer match.
+        guard saved.count == AdhkarService.adhkar(for: time).count,
+              saved.indices.contains(index) else { return 0 }
+        return saved[index]
     }
 
     func isDone(_ index: Int, in time: AdhkarTime) -> Bool {

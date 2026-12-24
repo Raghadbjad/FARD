@@ -29,8 +29,25 @@ struct AdhkarTests {
     }
 
     @Test func fileHasBothSets() {
-        #expect(AdhkarService.adhkar(for: .morning).count == 21)
-        #expect(AdhkarService.adhkar(for: .evening).count == 20)
+        #expect(AdhkarService.adhkar(for: .morning).count == 23)
+        #expect(AdhkarService.adhkar(for: .evening).count == 22)
+    }
+
+    @Test func eachSurahIsOnItsOwn() {
+        for time in AdhkarTime.allCases {
+            let surahs = AdhkarService.adhkar(for: time).filter { $0.title != nil }
+            #expect(surahs.count == 3)
+            #expect(surahs.allSatisfy { $0.count == 3 })
+        }
+    }
+
+    @Test func progressFromAnOlderListIsIgnored() throws {
+        let defaults = try makeDefaults()
+        let old = #"{"day":"2026-12-14","counts":{"morning":[1,1]}}"#
+        defaults.set(Data(old.utf8), forKey: "adhkarProgress")
+
+        let progress = makeProgress(defaults, on: date(day: 14, hour: 6))
+        #expect(progress.doneCount(in: .morning) == 0)
     }
 
     @Test func everyDhikrIsComplete() {
