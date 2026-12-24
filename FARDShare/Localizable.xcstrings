@@ -1,0 +1,222 @@
+{
+  "sourceLanguage": "ar",
+  "strings": {
+    "share.title": {
+      "comment": "Share screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ في فَرْد"
+          }
+        }
+      }
+    },
+    "share.loading": {
+      "comment": "Shown while the shared text or image is being read",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاري قراءة النص"
+          }
+        }
+      }
+    },
+    "share.cancel": {
+      "comment": "Closes the share screen without saving",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
+        }
+      }
+    },
+    "share.save": {
+      "comment": "Saves the shared text",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
+        }
+      }
+    },
+    "share.kind": {
+      "comment": "VoiceOver label of the dua or sunnah switch",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع النص"
+          }
+        }
+      }
+    },
+    "share.dua": {
+      "comment": "Switch option: the text is a dua",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعاء"
+          }
+        }
+      }
+    },
+    "share.sunnah": {
+      "comment": "Switch option: the text is a sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة"
+          }
+        }
+      }
+    },
+    "share.placeholder.dua": {
+      "comment": "Empty text box, dua",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب الدعاء هنا"
+          }
+        }
+      }
+    },
+    "share.placeholder.sunnah": {
+      "comment": "Empty text box, sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب السنة هنا"
+          }
+        }
+      }
+    },
+    "share.text.dua": {
+      "comment": "VoiceOver label of the text box, dua",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص الدعاء"
+          }
+        }
+      }
+    },
+    "share.text.sunnah": {
+      "comment": "VoiceOver label of the text box, sunnah",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص السنة"
+          }
+        }
+      }
+    },
+    "share.notice.checkImageText": {
+      "comment": "The text was read from an image",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النص مستخرج من الصورة، راجعه قبل الحفظ."
+          }
+        }
+      }
+    },
+    "share.notice.noTextInImage": {
+      "comment": "No Arabic text was found in the image",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم نجد نصًا عربيًا في الصورة. تستطيع كتابته هنا."
+          }
+        }
+      }
+    },
+    "share.notice.linkOnly": {
+      "comment": "The other app shared a link without the text",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصل الرابط فقط بدون النص. انسخ النص والصقه هنا، أو شارك صورة الشاشة."
+          }
+        }
+      }
+    },
+    "share.notice.nothing": {
+      "comment": "Nothing readable was shared",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يصل نص. تستطيع كتابته أو لصقه هنا."
+          }
+        }
+      }
+    },
+    "share.notice.saveFailed": {
+      "comment": "Saving did not work",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الحفظ، حاول مرة ثانية."
+          }
+        }
+      }
+    },
+    "share.saved": {
+      "comment": "Confirmation after saving",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحفظ"
+          }
+        }
+      }
+    },
+    "share.savedDetail": {
+      "comment": "Where the saved text will be",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجده في مكتبتك عند فتح فَرْد"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

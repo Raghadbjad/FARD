@@ -15,6 +15,7 @@ struct MainTabView: View {
     /// the library already filtered to a collection.
     @State private var libraryViewModel = LibraryViewModel()
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
 
     /// Every saved dua and sunnah, only to keep the widget up to date.
     @Query(sort: \Dua.createdAt, order: .reverse) private var entries: [Dua]
@@ -35,6 +36,11 @@ struct MainTabView: View {
         // widget file is rewritten. `initial: true` also writes it at launch.
         .onChange(of: WidgetDataService.items(from: entries), initial: true) { _, items in
             WidgetDataService.save(items)
+        }
+        // Bring in anything saved from other apps, at launch and each time
+        // the user comes back to FARD.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { SharedInboxImporter.importAll(into: modelContext) }
         }
         // A tapped adhkar reminder opens from Home, so go there first.
         .onChange(of: AppRouter.shared.adhkarToOpen) { _, time in
