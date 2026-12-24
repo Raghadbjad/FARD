@@ -1524,6 +1524,198 @@
           }
         }
       }
+    },
+    "adhkar.morning": {
+      "comment": "Adhkar: morning set",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أذكار الصباح"
+          }
+        }
+      }
+    },
+    "adhkar.evening": {
+      "comment": "Adhkar: evening set",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أذكار المساء"
+          }
+        }
+      }
+    },
+    "adhkar.total %lld": {
+      "comment": "Adhkar card: how many there are, before starting",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ذكرًا"
+          }
+        }
+      }
+    },
+    "adhkar.position %lld %lld": {
+      "comment": "Adhkar: e.g. 4 of 21",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld من %2$lld"
+          }
+        }
+      }
+    },
+    "adhkar.of %lld": {
+      "comment": "Dhikr counter: under the big number, e.g. of 3",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من %lld"
+          }
+        }
+      }
+    },
+    "adhkar.allDone": {
+      "comment": "Adhkar: finished for today",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمّت"
+          }
+        }
+      }
+    },
+    "adhkar.once": {
+      "comment": "Adhkar row: read one time",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرة واحدة"
+          }
+        }
+      }
+    },
+    "adhkar.start": {
+      "comment": "Adhkar list button: nothing read yet",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ"
+          }
+        }
+      }
+    },
+    "adhkar.continue": {
+      "comment": "Adhkar list button: continue",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل"
+          }
+        }
+      }
+    },
+    "adhkar.again": {
+      "comment": "Adhkar list button: start again after finishing",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقرأها مرة ثانية"
+          }
+        }
+      }
+    },
+    "adhkar.previous": {
+      "comment": "VoiceOver: previous dhikr",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذكر السابق"
+          }
+        }
+      }
+    },
+    "adhkar.next": {
+      "comment": "VoiceOver: next dhikr",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذكر التالي"
+          }
+        }
+      }
+    },
+    "adhkar.finished.morning": {
+      "comment": "Finished screen title, morning",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أتممت أذكار الصباح"
+          }
+        }
+      }
+    },
+    "adhkar.finished.evening": {
+      "comment": "Finished screen title, evening",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أتممت أذكار المساء"
+          }
+        }
+      }
+    },
+    "adhkar.finished.note": {
+      "comment": "Finished screen note: they start again tomorrow",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبدأ من جديد غدًا"
+          }
+        }
+      }
+    },
+    "adhkar.backHome": {
+      "comment": "Finished screen button: back to Home",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرجوع لليوم"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
