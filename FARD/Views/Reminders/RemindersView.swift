@@ -6,7 +6,7 @@
 import SwiftUI
 import SwiftData
 
-/// The answering times on top, then every dua or sunnah that has a
+/// The adhkar reminders and the answering times on top, then every dua or sunnah that has a
 /// reminder or an answering time, each like an alarm row.
 struct RemindersView: View {
     @Query(sort: \Dua.createdAt, order: .reverse) private var duas: [Dua]
@@ -29,6 +29,7 @@ struct RemindersView: View {
 
             ScrollView {
                 LazyVStack(spacing: 12) {
+                    AdhkarReminderSection()
                     AnsweringTimesSection(duas: duas)
 
                     if duasWithReminders.isEmpty {

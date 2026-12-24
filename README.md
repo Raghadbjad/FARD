@@ -58,6 +58,7 @@ FARD/
 | v0.9 | Answering-time reminders per dua, last-third alert, reading screen with a counter, Hijri date |
 | v0.10 | «في دعائي»: people the user prays for, with answering-time reminders |
 | v1.1 | Morning and evening adhkar, each dhikr on its own with a counter |
+| v1.2 | Morning and evening adhkar reminders, qibla compass |
 | Next | Share Extension (text and links) |
 | Later | Text from audio and video files (on-device speech to text) |
 | v1.0 | Welcome screen, polish, accessibility, App Store prep |
@@ -70,4 +71,4 @@ All data stays on the device. No accounts, no analytics, no backend, no cloud sy
 
 All rights reserved. The Amiri font is under the SIL Open Font License 1.1.
 
-The text of Al-Ikhlas, Al-Falaq and An-Nas is the Uthmani text from the [Tanzil Project](https://tanzil.net), used unchanged.
+The text of Ayat al-Kursi, Al-Ikhlas, Al-Falaq and An-Nas is the Uthmani text from the [Tanzil Project](https://tanzil.net), used unchanged.

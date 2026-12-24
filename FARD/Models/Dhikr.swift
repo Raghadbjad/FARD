@@ -14,6 +14,7 @@ struct Dhikr: Decodable, Equatable {
     let count: Int
     /// The repeat count in words, e.g. "three times". Nil when it is read once.
     let countNote: String?
-    /// Who narrated it.
-    let source: String
+    /// Who narrated it. Quran texts never have a narrator: only the place
+    /// of the verse, or nothing.
+    let source: String?
 }

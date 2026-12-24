@@ -1716,6 +1716,162 @@
           }
         }
       }
+    },
+    "adhkar.reminder.title": {
+      "comment": "Reminders screen: adhkar card title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير الأذكار"
+          }
+        }
+      }
+    },
+    "adhkar.reminder.body": {
+      "comment": "Adhkar notification body",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حان وقتها، اضغط لتبدأ"
+          }
+        }
+      }
+    },
+    "qibla.title": {
+      "comment": "Home button and qibla screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القبلة"
+          }
+        }
+      }
+    },
+    "qibla.north": {
+      "comment": "Qibla dial: short mark for north",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ش"
+          }
+        }
+      }
+    },
+    "qibla.degrees %lld": {
+      "comment": "Qibla direction in degrees from north",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld° من الشمال"
+          }
+        }
+      }
+    },
+    "qibla.locating": {
+      "comment": "Qibla: waiting for the place or the compass",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نحدد الاتجاه…"
+          }
+        }
+      }
+    },
+    "qibla.aligned": {
+      "comment": "Qibla: the phone faces it",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت باتجاه القبلة"
+          }
+        }
+      }
+    },
+    "qibla.turnRight": {
+      "comment": "Qibla: turn right",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتجه يمينًا"
+          }
+        }
+      }
+    },
+    "qibla.turnLeft": {
+      "comment": "Qibla: turn left",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتجه يسارًا"
+          }
+        }
+      }
+    },
+    "qibla.noCompass": {
+      "comment": "Qibla: device has no compass",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الجهاز لا يحتوي على بوصلة"
+          }
+        }
+      }
+    },
+    "qibla.calibrate": {
+      "comment": "Qibla: compass accuracy is low",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حرّك الجوال على شكل ٨ لضبط البوصلة"
+          }
+        }
+      }
+    },
+    "qibla.note": {
+      "comment": "Qibla: how to hold the phone",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضع الجوال مستويًا، وأبعده عن المعادن والمغناطيس"
+          }
+        }
+      }
+    },
+    "qibla.locationDenied": {
+      "comment": "Qibla: location permission is off",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لتحديد القبلة، اسمح لفَرْد بالوصول إلى موقعك"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

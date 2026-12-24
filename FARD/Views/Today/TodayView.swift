@@ -31,7 +31,11 @@ struct TodayView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                header
+                HStack(alignment: .top) {
+                    header
+                    Spacer()
+                    QiblaButton()
+                }
                 GreetingView(date: now)
 
                 AdhkarHomeSection(date: now)
