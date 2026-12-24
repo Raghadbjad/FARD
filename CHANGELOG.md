@@ -2,6 +2,14 @@
 
 All notable changes to FARD, one section per version.
 
+## v1.1 · Morning and evening adhkar
+- Two cards on Home, morning (25) and evening (23); the one that fits the time of day is highlighted
+- Each set has its own page: the full list, a check on the finished ones, and a button to start or continue
+- Each dhikr opens on its own with its source and a counter; when it is complete, the next one opens by itself
+- Al-Ikhlas, Al-Falaq and An-Nas are written in full, each on its own screen
+- Progress is saved on the device and starts again each day at 4 AM
+- The texts are in `FARD/Resources/Adhkar/adhkar.json`, separate from the user's own duas
+
 ## v0.10 · In my duas
 - «في دعائي»: a list of people the user prays for, each with a name and an optional intention (e.g. healing)
 - Each person can have answering times; at that time a notification says "Pray for <name>" (with the intention)

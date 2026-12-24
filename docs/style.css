@@ -1,0 +1,11 @@
+/* Same dark palette as the app. */
+body { margin: 0; background: #070B14; color: #E9EEF5; font-family: -apple-system, "SF Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
+main { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+h1 { font-family: Amiri, "Times New Roman", serif; font-size: 44px; margin: 0 0 4px; }
+h2 { font-size: 20px; margin: 32px 0 8px; color: #A8D8F0; }
+p, li { color: #C9D2DF; }
+.muted { color: #8C98AD; font-size: 14px; }
+.card { background: #0F1626; border: 1px solid #1B2438; border-radius: 20px; padding: 18px 22px; margin-top: 16px; }
+a { color: #A8D8F0; }
+hr { border: 0; border-top: 1px solid #1B2438; margin: 40px 0; }
+[dir="ltr"] { text-align: left; }

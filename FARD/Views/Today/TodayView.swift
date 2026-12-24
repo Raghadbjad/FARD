@@ -6,7 +6,7 @@
 import SwiftUI
 import SwiftData
 
-/// The home tab: a greeting, today's dua and today's sunnah (picked at
+/// The home tab: a greeting, the morning and evening adhkar, today's dua and today's sunnah (picked at
 /// random from the user's own, once a day), the next reminder, and
 /// shortcuts to the user's collections.
 struct TodayView: View {
@@ -33,6 +33,8 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: 16) {
                 header
                 GreetingView(date: now)
+
+                AdhkarHomeSection(date: now)
 
                 if let dua = TodayViewModel.dailyDua(from: duas, on: now) {
                     TodayCard(entry: dua) { entryToOpen = dua }
