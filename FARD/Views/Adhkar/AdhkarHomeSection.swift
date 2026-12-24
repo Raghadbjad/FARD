@@ -31,6 +31,12 @@ struct AdhkarHomeSection: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { progress.refresh() }
         }
+        // `initial: true` also covers opening the app from the notification.
+        .onChange(of: AppRouter.shared.adhkarToOpen, initial: true) { _, time in
+            guard let time else { return }
+            openedTime = time
+            AppRouter.shared.adhkarToOpen = nil
+        }
         .fullScreenCover(item: $openedTime) { time in
             AdhkarView(time: time, progress: progress) { openedTime = nil }
         }

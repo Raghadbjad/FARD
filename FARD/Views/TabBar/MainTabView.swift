@@ -36,6 +36,10 @@ struct MainTabView: View {
         .onChange(of: WidgetDataService.items(from: entries), initial: true) { _, items in
             WidgetDataService.save(items)
         }
+        // A tapped adhkar reminder opens from Home, so go there first.
+        .onChange(of: AppRouter.shared.adhkarToOpen) { _, time in
+            if time != nil { selectedTab = .today }
+        }
         // Prayer times change daily, so the answering-time reminders are
         // scheduled a few days ahead and topped up each time the app opens.
         .task {
