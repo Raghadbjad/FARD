@@ -70,6 +70,8 @@ FARDWidget/          Home Screen widget
 
 All data stays on the device. No accounts, no analytics, no backend, no cloud sync.
 
+One network request: when the user shares an X post with FARD, its link is sent to X to get the post's text.
+
 ## License
 
 All rights reserved. The Amiri font is under the SIL Open Font License 1.1.
