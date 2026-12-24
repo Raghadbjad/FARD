@@ -85,6 +85,9 @@ private extension ShareViewModel.Notice {
         switch self {
         case .checkImageText: "share.notice.checkImageText"
         case .noTextInImage: "share.notice.noTextInImage"
+        case .checkXText: "share.notice.checkXText"
+        case .noTextInXPost: "share.notice.noTextInXPost"
+        case .xPostFailed: "share.notice.xPostFailed"
         case .linkOnly: "share.notice.linkOnly"
         case .nothing: "share.notice.nothing"
         case .saveFailed: "share.notice.saveFailed"

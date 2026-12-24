@@ -44,6 +44,14 @@ struct SharedContentReaderTests {
         }
     }
 
+    @Test func xLinkIsReadAsAPost() async throws {
+        let url = try #require(NSURL(string: "https://x.com/user/status/123?s=46"))
+        guard case .xPost(let link) = await SharedContentReader.read(from: [item([url])]) else {
+            Issue.record("expected xPost"); return
+        }
+        #expect(link.absoluteString == "https://x.com/user/status/123")
+    }
+
     @Test func arabicTextWinsOverALink() async throws {
         let url = try #require(NSURL(string: "https://example.com"))
         let content = await SharedContentReader.read(from: [item([url, "نص تجريبي" as NSString])])

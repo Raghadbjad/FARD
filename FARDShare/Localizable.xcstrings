@@ -216,6 +216,42 @@
           }
         }
       }
+    },
+    "share.notice.checkXText": {
+      "comment": "The text came from an X post",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النص من X، راجعه قبل الحفظ. التغريدات الطويلة قد تصل ناقصة."
+          }
+        }
+      }
+    },
+    "share.notice.noTextInXPost": {
+      "comment": "The X post has only a photo or video",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه التغريدة بدون نص. إذا كان الدعاء في صورة، شارك صورة الشاشة."
+          }
+        }
+      }
+    },
+    "share.notice.xPostFailed": {
+      "comment": "X did not give the text (no internet, or a private or deleted post)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر جلب النص من X. قد يكون الحساب خاصًا أو لا يوجد إنترنت. انسخ النص والصقه هنا، أو شارك صورة الشاشة."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -10,33 +10,41 @@ import UniformTypeIdentifiers
 nonisolated enum SharedContent {
     case text(String)
     case image(UIImage)
-    /// Only a web address, without the text itself (X often shares this way).
+    /// A link to an X post. X shares only the link, not the text.
+    case xPost(URL)
+    /// Some other web address, without any text.
     case linkOnly
     case nothing
 }
 
 /// Finds the dua inside whatever the other app shared.
 nonisolated enum SharedContentReader {
-    /// Arabic text comes first, then an image, then any other text.
+    /// Arabic text comes first, then an X post, an image, then any other text.
     /// An image with an English caption is therefore read as an image.
     static func read(from items: [NSExtensionItem]) async -> SharedContent {
         let providers = items.flatMap { $0.attachments ?? [] }
         var hasLink = false
         var texts: [String] = []
+        var xPost: URL?
 
         for provider in providers {
             if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
                let text = await loadText(from: provider) {
+                xPost = xPost ?? XPostReader.postLink(in: text)
                 if isOnlyLink(text) { hasLink = true } else { texts.append(text) }
             } else if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier),
                       !provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
                 hasLink = true
+                if let link = await loadLink(from: provider) {
+                    xPost = xPost ?? XPostReader.postLink(in: link.absoluteString)
+                }
             }
         }
 
         if let arabic = texts.first(where: TextRecognitionService.containsArabicLetter) {
             return .text(arabic)
         }
+        if let xPost { return .xPost(xPost) }
         for provider in providers {
             if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier),
                let image = await SharedImageLoader.load(from: provider) {
@@ -62,6 +70,14 @@ nonisolated enum SharedContentReader {
 
     private static func isBlank(_ text: String) -> Bool {
         text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private static func loadLink(from provider: NSItemProvider) async -> URL? {
+        await withCheckedContinuation { continuation in
+            _ = provider.loadObject(ofClass: URL.self) { link, _ in
+                continuation.resume(returning: link)
+            }
+        }
     }
 
     private static func loadText(from provider: NSItemProvider) async -> String? {
