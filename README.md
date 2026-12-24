@@ -71,4 +71,4 @@ All data stays on the device. No accounts, no analytics, no backend, no cloud sy
 
 All rights reserved. The Amiri font is under the SIL Open Font License 1.1.
 
-The text of Al-Ikhlas, Al-Falaq and An-Nas is the Uthmani text from the [Tanzil Project](https://tanzil.net), used unchanged.
+The text of Ayat al-Kursi, Al-Ikhlas, Al-Falaq and An-Nas is the Uthmani text from the [Tanzil Project](https://tanzil.net), used unchanged.

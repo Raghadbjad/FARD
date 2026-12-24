@@ -29,8 +29,22 @@ struct AdhkarTests {
     }
 
     @Test func fileHasBothSets() {
-        #expect(AdhkarService.adhkar(for: .morning).count == 25)
+        #expect(AdhkarService.adhkar(for: .morning).count == 24)
         #expect(AdhkarService.adhkar(for: .evening).count == 23)
+    }
+
+    /// Only Quran texts have a title, and a narrator is never written under them.
+    @Test func quranHasNoNarrator() {
+        for dhikr in AdhkarTime.allCases.flatMap(AdhkarService.adhkar) where dhikr.title != nil {
+            #expect(dhikr.source?.contains("رواه") != true)
+        }
+    }
+
+    @Test func noDhikrIsRepeatedInTheSameSet() {
+        for time in AdhkarTime.allCases {
+            let texts = AdhkarService.adhkar(for: time).map(\.text)
+            #expect(Set(texts).count == texts.count)
+        }
     }
 
     @Test func eachSurahIsOnItsOwn() {
@@ -53,7 +67,7 @@ struct AdhkarTests {
     @Test func everyDhikrIsComplete() {
         for dhikr in AdhkarTime.allCases.flatMap(AdhkarService.adhkar) {
             #expect(!dhikr.text.isEmpty)
-            #expect(!dhikr.source.isEmpty)
+            #expect(dhikr.source?.isEmpty != true)
             #expect(dhikr.count >= 1)
             // More than once must also be written in words.
             #expect((dhikr.count > 1) == (dhikr.countNote != nil))

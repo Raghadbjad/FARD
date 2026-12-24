@@ -5,6 +5,7 @@ All notable changes to FARD, one section per version.
 ## v1.2 · Adhkar reminders and qibla
 - A daily reminder for the morning adhkar and one for the evening, each with its own time (Reminders screen)
 - Tapping the reminder opens that set directly
+- Adhkar texts: Ayat al-Kursi with full vowel marks, no narrator under Quran texts, and one repeated morning dhikr removed (24 morning, 23 evening)
 - Qibla: a compass that turns with the phone, opened from the top of Home; it gives a light tap when the phone faces the qibla
 - The direction is calculated on the device from the phone's location, which is not sent anywhere
 

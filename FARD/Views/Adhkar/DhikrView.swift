@@ -86,10 +86,12 @@ struct DhikrView: View {
                         .foregroundStyle(AppColors.primaryText)
                         .lineSpacing(12)
                         .multilineTextAlignment(.center)
-                    Text(dhikr.source)
-                        .font(.footnote)
-                        .foregroundStyle(AppColors.mutedText)
-                        .multilineTextAlignment(.center)
+                    if let source = dhikr.source {
+                        Text(source)
+                            .font(.footnote)
+                            .foregroundStyle(AppColors.mutedText)
+                            .multilineTextAlignment(.center)
+                    }
                 }
                 .padding(.horizontal, 28)
                 .padding(.vertical, 16)
