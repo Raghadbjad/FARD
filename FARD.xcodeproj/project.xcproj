@@ -11,11 +11,27 @@
     ],
   },
   "files": [
+    { "path": "FARDShareExtension.entitlements" },
     { "path": "FARDWidgetExtension.entitlements" },
     { "kind": "folder", "path": "FARD", "target-membership": [ "FARD" ] },
     { "kind": "folder", "path": "FARDTests", "target-membership": [ "FARDTests" ] },
     { "kind": "folder", "path": "FARDUITests", "target-membership": [ "FARDUITests" ] },
+    { "kind": "folder", "path": "FARDShared", "target-membership": [ "FARD", "FARDShareExtension" ] },
     {
+      "kind": "folder",
+      "path": "FARDShare",
+      "target-membership": [
+        "FARDShareExtension",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "FARDShareExtension",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    }, {
       "kind": "folder",
       "path": "FARDWidget",
       "target-membership": [
@@ -44,6 +60,7 @@
         { "path": "<PRODUCTS>/FARDTests.xctest", "id": "8C0DFF9B30A44DBB00667B12", "type": "wrapper.cfbundle", "index": false },
         { "path": "<PRODUCTS>/FARDUITests.xctest", "id": "8C0DFFA530A44DBB00667B12", "type": "wrapper.cfbundle", "index": false },
         { "path": "<PRODUCTS>/FARDWidgetExtension.appex", "id": "8C8DB1A530D14A45008F6F89", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "FARD/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/FARDShareExtension.appex", "id": "8C8DB1B530D14A45008F6F89", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "FARD/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -54,6 +71,7 @@
       "product": "Products/FARD.app",
       "product-type": "application",
       "dependencies": [
+        "FARDShareExtension",
         "FARDWidgetExtension",
       ],
       "build-phases": [
@@ -194,6 +212,44 @@
         "SKIP_INSTALL": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1",
+      },
+    }, {
+      "name": "FARDShareExtension",
+      "id": "8C8DB1B430D14A45008F6F89",
+      "product": "Products/FARDShareExtension.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "FARDShareExtension.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "79DJ77XVNA",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "FARDShare/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "FARD",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.raghad.fard.FARDShare",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS": "YES",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",

@@ -27,6 +27,9 @@ FARD/
   ViewModels/        Screen logic (from v0.2)
   Services/          Tiny helpers, e.g. NotificationService (from v0.4)
   Resources/         Colors, fonts, strings, assets
+FARDShared/          Code used by both the app and the share extension
+FARDShare/           Share extension: save a text or image from another app
+FARDWidget/          Home Screen widget
 ```
 
 ## Design
@@ -59,13 +62,15 @@ FARD/
 | v0.10 | «في دعائي»: people the user prays for, with answering-time reminders |
 | v1.1 | Morning and evening adhkar, each dhikr on its own with a counter |
 | v1.2 | Morning and evening adhkar reminders, qibla compass |
-| Next | Share Extension (text and links) |
+| v1.3 | Save from other apps: a share extension for texts and images |
 | Later | Text from audio and video files (on-device speech to text) |
 | v1.0 | Welcome screen, polish, accessibility, App Store prep |
 
 ## Privacy
 
 All data stays on the device. No accounts, no analytics, no backend, no cloud sync.
+
+One network request: when the user shares an X post with FARD, its link is sent to X to get the post's text.
 
 ## License
 

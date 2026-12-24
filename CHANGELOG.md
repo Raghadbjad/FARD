@@ -2,6 +2,14 @@
 
 All notable changes to FARD, one section per version.
 
+## v1.3 · Save from other apps
+- FARD appears in the iPhone share sheet: share a text or an image from another app and save it as a dua or a sunnah
+- The text can be checked and edited before saving; text in images is read on the device
+- X shares only a link, so FARD gets the post's text from X's public oEmbed service (the only network request in the app, made only for an X post the user shares)
+- When another app shares only a link, the screen says so and the text can be pasted
+- Saved texts wait in a small on-device folder and join the library when FARD opens
+- New `FARDShare` extension, and a `FARDShared` folder for the code both the app and the extension use
+
 ## v1.2 · Adhkar reminders and qibla
 - A daily reminder for the morning adhkar and one for the evening, each with its own time (Reminders screen)
 - Tapping the reminder opens that set directly
